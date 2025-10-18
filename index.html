@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCare AI — Smart Health, Wherever You Are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<input type="checkbox" id="themeToggle" class="visually-hidden" aria-label="Toggle dark mode">
+<div class="app" data-theme>
+	<header class="topbar" role="banner">
+		<div class="brand">
+			<div class="logo" aria-hidden="true">🩺</div>
+			<div class="name">MediCare AI</div>
+		</div>
+		<nav class="nav" role="navigation" aria-label="Primary">
+			<a href="#home" class="nav-link" data-en="🏠 Home" data-pt="🏠 Início" data-es="🏠 Inicio" data-fr="🏠 Accueil">🏠 Home</a>
+			<a href="#questionnaire" class="nav-link" data-en="🩺 Symptom Check" data-pt="🩺 Verificação de Sintomas" data-es="🩺 Verificación de Síntomas" data-fr="🩺 Vérification des Symptômes">🩺 Symptom Check</a>
+			<a href="#summary" class="nav-link" data-en="📋 Summary" data-pt="📋 Resumo" data-es="📋 Resumen" data-fr="📋 Résumé">📋 Summary</a>
+			<a href="#diagnosis" class="nav-link" data-en="🧠 Insights" data-pt="🧠 Análises" data-es="🧠 Análisis" data-fr="🧠 Analyses">🧠 Insights</a>
+			<a href="#finder" class="nav-link" data-en="🏥 Hospitals" data-pt="🏥 Hospitais" data-es="🏥 Hospitales" data-fr="🏥 Hôpitaux">🏥 Hospitals</a>
+			<a href="#appointments" class="nav-link" data-en="📅 Appointments" data-pt="📅 Consultas" data-es="📅 Citas" data-fr="📅 Rendez-vous">📅 Appointments</a>
+			<a href="#chat" class="nav-link" data-en="🤖 AI Chat" data-pt="🤖 Chat IA" data-es="🤖 Chat IA" data-fr="🤖 Chat IA">🤖 AI Chat</a>
+			<a href="#healthTimeline" class="nav-link" data-en="📊 Health Timeline" data-pt="📊 Linha do Tempo" data-es="📊 Cronología" data-fr="📊 Chronologie">📊 Health Timeline</a>
+			<a href="#challenges" class="nav-link" data-en="🏆 Challenges" data-pt="🏆 Desafios" data-es="🏆 Desafíos" data-fr="🏆 Défis">🏆 Challenges</a>
+			<a href="#translate" class="nav-link" data-en="🌍 Translate" data-pt="🌍 Traduzir" data-es="🌍 Traducir" data-fr="🌍 Traduire">🌍 Translate</a>
+			<a href="#emergency" class="emergency-link nav-link" data-en="🚨 Emergency" data-pt="🚨 Emergência" data-es="🚨 Emergencia" data-fr="🚨 Urgence">🚨 Emergency</a>
+			<a href="#auth" id="login-nav-link" class="nav-link" data-en="🔐 Login/Register" data-pt="🔐 Entrar/Registrar" data-es="🔐 Iniciar/Registrar" data-fr="🔐 Connexion/Inscription">🔐 Login/Register</a>
+			<a href="#profile" id="profile-nav-link" class="nav-link" style="display:none;" data-en="👤 My Profile" data-pt="👤 Meu Perfil" data-es="👤 Mi Perfil" data-fr="👤 Mon Profil">👤 My Profile</a>
+		</nav>
+		<div class="topbar-controls" style="display: flex; align-items: center; gap: 1rem;">
+			<!-- Voice Assistant -->
+			<button id="voiceBtn" class="voice-btn" onclick="toggleVoiceAssistant()" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease;" title="Voice Assistant">
+				<span id="voiceIcon">🎤</span>
+				<span id="voiceText" data-en="Voice" data-pt="Voz" data-es="Voz" data-fr="Voix">Voice</span>
+			</button>
+			
+			<!-- Language Switcher -->
+			<div class="language-switcher" style="position: relative;">
+				<button id="languageBtn" class="language-btn" onclick="toggleLanguageMenu()" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+					<span id="currentLangFlag">🇺🇸</span>
+					<span id="currentLangText">English</span>
+					<span>▼</span>
+				</button>
+				<div id="languageMenu" class="language-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; min-width: 150px;">
+					<button class="lang-option" onclick="changeLanguage('en')" style="width: 100%; padding: 0.75rem 1rem; border: none; background: none; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.75rem;">
+						<span>🇺🇸</span>
+						<span>English</span>
+					</button>
+					<button class="lang-option" onclick="changeLanguage('pt')" style="width: 100%; padding: 0.75rem 1rem; border: none; background: none; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.75rem;">
+						<span>🇵🇹</span>
+						<span>Português</span>
+					</button>
+					<button class="lang-option" onclick="changeLanguage('es')" style="width: 100%; padding: 0.75rem 1rem; border: none; background: none; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.75rem;">
+						<span>🇪🇸</span>
+						<span>Español</span>
+					</button>
+					<button class="lang-option" onclick="changeLanguage('fr')" style="width: 100%; padding: 0.75rem 1rem; border: none; background: none; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.75rem;">
+						<span>🇫🇷</span>
+						<span>Français</span>
+					</button>
+				</div>
+			</div>
+			
+			<!-- Theme Switcher -->
+			<label class="theme-switch" for="themeToggle" aria-live="polite">
+				<span class="sun" aria-hidden="true">☀️</span>
+				<span class="moon" aria-hidden="true">🌙</span>
+			</label>
+		</div>
+	</header>
+
+	<main>
+		<section id="home" class="hero" aria-labelledby="welcome-heading">
+			<div class="hero-content">
+				<h1 id="welcome-heading" style="text-align:center" data-en="🌟 Welcome to MediCare AI" data-pt="🌟 Bem-vindo ao MediCare AI" data-es="🌟 Bienvenido a MediCare AI" data-fr="🌟 Bienvenue à MediCare AI">🌟 Welcome to MediCare AI</h1>
+				<p class="tagline" style="text-align:center" data-en="💭 How are you feeling today?" data-pt="💭 Como você está se sentindo hoje?" data-es="💭 ¿Cómo te sientes hoy?" data-fr="💭 Comment vous sentez-vous aujourd'hui ?">💭 How are you feeling today?</p>
+				<div class="actions" style="flex-direction:column;align-items:stretch;max-width:400px;margin:0 auto">
+					<a class="button-primary" id="startQuestionnaireBtn" href="#questionnaire" data-en="😷 I feel unwell" data-pt="😷 Não me sinto bem" data-es="😷 No me siento bien" data-fr="😷 Je ne me sens pas bien">😷 I feel unwell</a>
+					<a class="button-secondary" id="feelFineBtn" href="#checkin" data-en="😊 I feel fine" data-pt="😊 Me sinto bem" data-es="😊 Me siento bien" data-fr="😊 Je me sens bien">😊 I feel fine</a>
+				</div>
+				<a class="button-emergency" href="#emergency" aria-label="Emergency" data-en="🚨 Emergency" data-pt="🚨 Emergência" data-es="🚨 Emergencia" data-fr="🚨 Urgence">🚨 Emergency</a>
+			</div>
+		</section>
+
+		<section id="questionnaire" class="card section" aria-labelledby="questionnaire-heading" tabindex="-1" style="display:none;">
+			<h2 id="questionnaire-heading">🩺 Smart Symptom Questionnaire</h2>
+			<p class="section-lead">Answer the questions to help us understand your symptoms.</p>
+			
+			<!-- Progress Bar -->
+			<div class="progress-container" style="margin: 1.5rem 0;">
+				<div class="progress-bar" style="background: #e0e6eb; height: 8px; border-radius: 4px; overflow: hidden;">
+					<div id="progress-fill" style="background: #2c7be5; height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+				</div>
+				<p class="progress-text" style="text-align: center; margin-top: 0.5rem; color: #666; font-size: 0.9rem;">
+					<span id="current-question">1</span> of <span id="total-questions">7</span> questions
+				</p>
+			</div>
+
+			<!-- Question Cards: only one visible at a time -->
+			<div class="question-card" data-index="0" data-multi="false" aria-live="polite">
+				<div class="question-text">📍 Where do you feel discomfort?</div>
+				<div class="options-grid">
+					<button class="option-button">🧠 Head</button>
+					<button class="option-button">❤️ Chest</button>
+					<button class="option-button">🫁 Abdomen</button>
+					<button class="option-button">🦴 Back</button>
+					<button class="option-button">💪 Arms</button>
+					<button class="option-button">🦵 Legs</button>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button" disabled>Next Question ➡️</button>
+				</div>
+			</div>
+
+			<div class="question-card" data-index="1" data-multi="false" aria-live="polite">
+				<div class="question-text">🌡️ Do you have a fever?</div>
+				<div class="options-grid">
+					<button class="option-button">✅ Yes</button>
+					<button class="option-button">❌ No</button>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button" disabled>Next Question ➡️</button>
+				</div>
+			</div>
+
+			<div class="question-card" data-index="2" data-multi="false" aria-live="polite">
+				<div class="question-text">🤧 Do you have a cough?</div>
+				<div class="options-grid">
+					<button class="option-button">✅ Yes</button>
+					<button class="option-button">❌ No</button>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button" disabled>Next Question ➡️</button>
+				</div>
+			</div>
+
+			<div class="question-card" data-index="3" data-multi="false" aria-live="polite">
+				<div class="question-text">😣 Rate your pain level (1–10)</div>
+				<div class="pain-slider-container" style="margin: 2rem 0;">
+					<input type="range" id="painSlider" min="1" max="10" value="3" aria-label="Pain level" style="width:100%; height: 8px; border-radius: 4px; background: #e0e6eb; outline: none;">
+					<div class="pain-labels" style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.8rem; color: #666;">
+						<span>1 - Mild</span>
+						<span id="pain-value" style="font-weight: bold; color: #2c7be5;">3</span>
+						<span>10 - Severe</span>
+					</div>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button">Next Question ➡️</button>
+				</div>
+			</div>
+
+			<div class="question-card" data-index="4" data-multi="false" aria-live="polite">
+				<div class="question-text">🤢 Do you have any nausea or vomiting?</div>
+				<div class="options-grid">
+					<button class="option-button">✅ Yes</button>
+					<button class="option-button">❌ No</button>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button" disabled>Next Question ➡️</button>
+				</div>
+			</div>
+
+			<div class="question-card" data-index="5" data-multi="false" aria-live="polite">
+				<div class="question-text">⏰ How long have you had these symptoms?</div>
+				<div class="options-grid">
+					<button class="option-button">🕐 Less than 1 day</button>
+					<button class="option-button">📅 1–3 days</button>
+					<button class="option-button">📆 More than 3 days</button>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button" disabled>Next Question ➡️</button>
+				</div>
+			</div>
+
+			<div class="question-card" data-index="6" data-multi="true" aria-live="polite">
+				<div class="question-text">🔍 Select any other symptoms you have (multiple allowed):</div>
+				<div class="options-grid">
+					<button class="option-button">😴 Fatigue</button>
+					<button class="option-button">🤕 Headache</button>
+					<button class="option-button">😮‍💨 Shortness of breath</button>
+					<button class="option-button">😵 Dizziness</button>
+				</div>
+				<div class="question-navigation">
+					<button class="next-button" disabled>Get Results 🎯</button>
+				</div>
+			</div>
+
+		</section>
+
+		<section id="summary" class="card section" style="display: none;">
+			<h2 data-en="📋 Your Health Summary" data-pt="📋 Seu Resumo de Saúde" data-es="📋 Su Resumen de Salud" data-fr="📋 Votre Résumé de Santé">📋 Your Health Summary</h2>
+			<div class="summary-content">
+				<div class="summary-item">
+					<strong data-en="Symptoms:" data-pt="Sintomas:" data-es="Síntomas:" data-fr="Symptômes:">Symptoms:</strong> 
+					<span id="summary-symptoms" data-en="No symptoms recorded" data-pt="Nenhum sintoma registrado" data-es="Ningún síntoma registrado" data-fr="Aucun symptôme enregistré">No symptoms recorded</span>
+				</div>
+				<div class="summary-item">
+					<strong data-en="Possible Conditions:" data-pt="Condições Possíveis:" data-es="Condiciones Posibles:" data-fr="Conditions Possibles:">Possible Conditions:</strong> 
+					<span id="summary-conditions" data-en="No conditions identified" data-pt="Nenhuma condição identificada" data-es="Ninguna condición identificada" data-fr="Aucune condition identifiée">No conditions identified</span>
+				</div>
+				<div class="summary-item">
+					<strong data-en="Urgency Level:" data-pt="Nível de Urgência:" data-es="Nivel de Urgencia:" data-fr="Niveau d'Urgence:">Urgency Level:</strong> 
+					<span id="summary-urgency" data-en="Low priority" data-pt="Baixa prioridade" data-es="Baja prioridad" data-fr="Priorité faible">Low priority</span>
+				</div>
+				<div class="summary-item">
+					<strong data-en="Suggested Actions:" data-pt="Ações Sugeridas:" data-es="Acciones Sugeridas:" data-fr="Actions Suggérées:">Suggested Actions:</strong> 
+					<span id="summary-actions" data-en="Monitor symptoms" data-pt="Monitorar sintomas" data-es="Monitorear síntomas" data-fr="Surveiller les symptômes">Monitor symptoms</span>
+				</div>
+				<div class="summary-item">
+					<strong data-en="Recommended Hospital:" data-pt="Hospital Recomendado:" data-es="Hospital Recomendado:" data-fr="Hôpital Recommandé:">Recommended Hospital:</strong> 
+					<span id="summary-hospital" data-en="Maputo Central Hospital (2.1 km)" data-pt="Hospital Central de Maputo (2,1 km)" data-es="Hospital Central de Maputo (2,1 km)" data-fr="Hôpital Central de Maputo (2,1 km)">Maputo Central Hospital (2.1 km)</span>
+				</div>
+				<div class="summary-item">
+					<strong data-en="Emergency Contact:" data-pt="Contato de Emergência:" data-es="Contacto de Emergencia:" data-fr="Contact d'Urgence:">Emergency Contact:</strong> 
+					<span id="summary-emergency" data-en="Call 119 for emergency services" data-pt="Ligue 119 para serviços de emergência" data-es="Llame al 119 para servicios de emergencia" data-fr="Appelez le 119 pour les services d'urgence">Call 119 for emergency services</span>
+				</div>
+			</div>
+			<div class="summary-actions" style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+				<button class="btn primary" onclick="downloadHealthReport()" data-en="📄 Download Health Report" data-pt="📄 Baixar Relatório de Saúde" data-es="📄 Descargar Informe de Salud" data-fr="📄 Télécharger le Rapport de Santé">📄 Download Health Report</button>
+				<button class="btn ghost" onclick="shareHealthSummary()" data-en="📤 Share Summary" data-pt="📤 Compartilhar Resumo" data-es="📤 Compartir Resumen" data-fr="📤 Partager le Résumé">📤 Share Summary</button>
+				<button class="btn ghost" onclick="translateSummary()" data-en="🌍 Translate Summary" data-pt="🌍 Traduzir Resumo" data-es="🌍 Traducir Resumen" data-fr="🌍 Traduire le Résumé">🌍 Translate Summary</button>
+			</div>
+		</section>
+
+		<section id="diagnosis" class="card section" aria-labelledby="diagnosis-heading" style="display:none;">
+			<h2 id="diagnosis-heading">AI Diagnosis & Health Guidance</h2>
+			<div class="grid three">
+				<div class="panel" id="likelyConditionsPanel">
+					<h3>Likely Conditions</h3>
+					<ul class="list" id="likelyConditionsList"></ul>
+					<p class="muted" id="conditionSeverityText"></p>
+				</div>
+				<div class="panel" id="whatToDoPanel">
+					<h3>What To Do Now</h3>
+					<ul class="list" id="whatToDoList"></ul>
+				</div>
+				<div class="panel" id="urgencyPanel">
+					<h3>Urgency Advice</h3>
+					<ul class="list" id="urgencyList"></ul>
+					<p class="alert" id="redFlagsText"></p>
+				</div>
+			</div>
+			<button id="restartBtn" style="margin-top:1.5rem; padding:0.7rem 1.3rem; border:none; border-radius:7px; background:#2c7be5; color:white; font-weight:600; cursor:pointer;">Restart Questionnaire</button>
+		</section>
+
+		<section id="finder" class="card section" aria-labelledby="finder-heading" style="display:none;">
+			<h2 id="finder-heading" data-en="🏥 Nearby Hospitals & Pharmacies" data-pt="🏥 Hospitais e Farmácias Próximos" data-es="🏥 Hospitales y Farmacias Cercanos" data-fr="🏥 Hôpitaux et Pharmacies à Proximité">🏥 Nearby Hospitals & Pharmacies</h2>
+			<p class="section-lead" data-en="Real hospitals in Maputo area with GPS coordinates and distances" data-pt="Hospitais reais na área de Maputo com coordenadas GPS e distâncias" data-es="Hospitales reales en el área de Maputo con coordenadas GPS y distancias" data-fr="Vrais hôpitaux dans la région de Maputo avec coordonnées GPS et distances">Real hospitals in Maputo area with GPS coordinates and distances</p>
+			
+			<div class="location-info" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #2c7be5;">
+				<p style="margin: 0; font-weight: 600; color: #2c7be5;" data-en="📍 Your Location: Maputo, Mozambique" data-pt="📍 Sua Localização: Maputo, Moçambique" data-es="📍 Su Ubicación: Maputo, Mozambique" data-fr="📍 Votre Emplacement: Maputo, Mozambique">📍 Your Location: Maputo, Mozambique</p>
+				<p style="margin: 0.5rem 0 0 0; color: #666; font-size: 0.9rem;" data-en="Distances calculated from city center" data-pt="Distâncias calculadas do centro da cidade" data-es="Distancias calculadas desde el centro de la ciudad" data-fr="Distances calculées depuis le centre-ville">Distances calculated from city center</p>
+			</div>
+			
+			<div class="filters">
+				<select aria-label="Filter by distance" class="input select" onchange="filterByDistance(this.value)">
+					<option data-en="All Distances" data-pt="Todas as Distâncias" data-es="Todas las Distancias" data-fr="Toutes les Distances">All Distances</option>
+					<option data-en="Within 5 km" data-pt="Dentro de 5 km" data-es="Dentro de 5 km" data-fr="Dans un rayon de 5 km">Within 5 km</option>
+					<option data-en="Within 10 km" data-pt="Dentro de 10 km" data-es="Dentro de 10 km" data-fr="Dans un rayon de 10 km">Within 10 km</option>
+					<option data-en="Within 20 km" data-pt="Dentro de 20 km" data-es="Dentro de 20 km" data-fr="Dans un rayon de 20 km">Within 20 km</option>
+				</select>
+				<select aria-label="Open now" class="input select" onchange="filterByHours(this.value)">
+					<option data-en="All Hours" data-pt="Todos os Horários" data-es="Todas las Horas" data-fr="Toutes les Heures">All Hours</option>
+					<option data-en="Open 24/7" data-pt="Aberto 24/7" data-es="Abierto 24/7" data-fr="Ouvert 24h/24">Open 24/7</option>
+					<option data-en="Open Now" data-pt="Aberto Agora" data-es="Abierto Ahora" data-fr="Ouvert Maintenant">Open Now</option>
+				</select>
+				<select aria-label="Specialization" class="input select" onchange="filterBySpecialization(this.value)">
+					<option data-en="All Specializations" data-pt="Todas as Especializações" data-es="Todas las Especializaciones" data-fr="Toutes les Spécialisations">All Specializations</option>
+					<option data-en="Emergency" data-pt="Emergência" data-es="Emergencia" data-fr="Urgence">Emergency</option>
+					<option data-en="General" data-pt="Geral" data-es="General" data-fr="Général">General</option>
+					<option data-en="Private" data-pt="Privado" data-es="Privado" data-fr="Privé">Private</option>
+				</select>
+			</div>
+			
+			<ul class="results" id="hospitalResults">
+				<li class="result" data-distance="2.1" data-hours="24/7" data-type="emergency">
+					<div class="result-main">
+						<h3>Maputo Central Hospital</h3>
+						<p class="muted">2.1 km • Open 24/7 • Public • Emergency Services</p>
+						<p class="address" style="font-size: 0.85rem; color: #888; margin: 0.25rem 0;">📍 1653 Avenida Eduardo Mondlane, Maputo</p>
+						<p class="coordinates" style="font-size: 0.8rem; color: #aaa; margin: 0;">GPS: -25.9692, 32.5732</p>
+					</div>
+					<div class="result-actions">
+						<a class="btn small" href="tel:+25821411100" aria-label="Call Maputo Central Hospital">📞 Call</a>
+						<a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=Maputo+Central+Hospital+Maputo" target="_blank" aria-label="Directions to Maputo Central Hospital">🗺️ Directions</a>
+					</div>
+				</li>
+				<li class="result" data-distance="3.2" data-hours="24/7" data-type="private">
+					<div class="result-main">
+						<h3>Maputo Private Hospital</h3>
+						<p class="muted">3.2 km • Open 24/7 • Private • English & Portuguese</p>
+						<p class="address" style="font-size: 0.85rem; color: #888; margin: 0.25rem 0;">📍 Rua do Rio Inhamiara, Sommerschield II, Maputo</p>
+						<p class="coordinates" style="font-size: 0.8rem; color: #aaa; margin: 0;">GPS: -25.9789, 32.5845</p>
+					</div>
+					<div class="result-actions">
+						<a class="btn small" href="tel:+25821483905" aria-label="Call Maputo Private Hospital">📞 Call</a>
+						<a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=Maputo+Private+Hospital+Maputo" target="_blank" aria-label="Directions to Maputo Private Hospital">🗺️ Directions</a>
+					</div>
+				</li>
+				<li class="result" data-distance="4.8" data-hours="24/7" data-type="general">
+					<div class="result-main">
+						<h3>Hospital Geral de Mavalane</h3>
+						<p class="muted">4.8 km • Open 24/7 • Public • General Medicine</p>
+						<p class="address" style="font-size: 0.85rem; color: #888; margin: 0.25rem 0;">📍 Avenida FPLM, Mavalane, Maputo</p>
+						<p class="coordinates" style="font-size: 0.8rem; color: #aaa; margin: 0;">GPS: -25.9456, 32.6123</p>
+					</div>
+					<div class="result-actions">
+						<a class="btn small" href="tel:+25821456789" aria-label="Call Hospital Geral de Mavalane">📞 Call</a>
+						<a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=Hospital+Geral+de+Mavalane+Maputo" target="_blank" aria-label="Directions to Hospital Geral de Mavalane">🗺️ Directions</a>
+					</div>
+				</li>
+				<li class="result" data-distance="6.1" data-hours="24/7" data-type="general">
+					<div class="result-main">
+						<h3>Hospital Geral Jose Macamo</h3>
+						<p class="muted">6.1 km • Open 24/7 • Public • Referral Hospital</p>
+						<p class="address" style="font-size: 0.85rem; color: #888; margin: 0.25rem 0;">📍 Avenida Oua, Maputo</p>
+						<p class="coordinates" style="font-size: 0.8rem; color: #aaa; margin: 0;">GPS: -25.9234, 32.5987</p>
+					</div>
+					<div class="result-actions">
+						<a class="btn small" href="tel:+25821423456" aria-label="Call Hospital Geral Jose Macamo">📞 Call</a>
+						<a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=Hospital+Geral+Jose+Macamo+Maputo" target="_blank" aria-label="Directions to Hospital Geral Jose Macamo">🗺️ Directions</a>
+					</div>
+				</li>
+				<li class="result" data-distance="7.3" data-hours="24/7" data-type="general">
+					<div class="result-main">
+						<h3>Hospital Geral do Chamanculo</h3>
+						<p class="muted">7.3 km • Open 24/7 • Public • Referral Hospital</p>
+						<p class="address" style="font-size: 0.85rem; color: #888; margin: 0.25rem 0;">📍 1064 Avenida Trabalho, Chamanculo, Maputo</p>
+						<p class="coordinates" style="font-size: 0.8rem; color: #aaa; margin: 0;">GPS: -25.9012, 32.5876</p>
+					</div>
+					<div class="result-actions">
+						<a class="btn small" href="tel:+25821434567" aria-label="Call Hospital Geral do Chamanculo">📞 Call</a>
+						<a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=Hospital+Geral+do+Chamanculo+Maputo" target="_blank" aria-label="Directions to Hospital Geral do Chamanculo">🗺️ Directions</a>
+					</div>
+				</li>
+				<li class="result" data-distance="8.5" data-hours="24/7" data-type="emergency">
+					<div class="result-main">
+						<h3>Hospital Militar do Maputo</h3>
+						<p class="muted">8.5 km • Open 24/7 • Military Hospital • Emergency Services</p>
+						<p class="address" style="font-size: 0.85rem; color: #888; margin: 0.25rem 0;">📍 Rua Teixeira Botelho, Maputo</p>
+						<p class="coordinates" style="font-size: 0.8rem; color: #aaa; margin: 0;">GPS: -25.8890, 32.6123</p>
+					</div>
+					<div class="result-actions">
+						<a class="btn small" href="tel:+25821445678" aria-label="Call Hospital Militar do Maputo">📞 Call</a>
+						<a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=Hospital+Militar+do+Maputo" target="_blank" aria-label="Directions to Hospital Militar do Maputo">🗺️ Directions</a>
+					</div>
+				</li>
+			</ul>
+		</section>
+
+		<section id="translate" class="card section" aria-labelledby="translate-heading" style="display:none;">
+			<h2 id="translate-heading">🌍 Multilingual Translation</h2>
+			<p class="section-lead">Translate medical information and symptoms into different languages.</p>
+			<div class="grid two">
+				<div class="panel">
+					<label class="label" for="fromText">📝 Enter text to translate</label>
+					<textarea id="fromText" class="textarea" rows="5" placeholder="Describe your symptoms or medical information…"></textarea>
+					<div class="translation-examples" style="margin-top: 1rem;">
+						<p class="muted" style="margin-bottom: 0.5rem;">Quick examples:</p>
+						<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+							<button class="btn ghost small" onclick="setTranslationExample('I have a headache and fever')">Headache & fever</button>
+							<button class="btn ghost small" onclick="setTranslationExample('I need to see a doctor')">Need to see doctor</button>
+							<button class="btn ghost small" onclick="setTranslationExample('I am allergic to penicillin')">Allergy info</button>
+						</div>
+					</div>
+				</div>
+				<div class="panel">
+					<label class="label" for="toLang">🌐 Target Language</label>
+					<select id="toLang" class="input select">
+						<option>English</option>
+						<option>Arabic</option>
+						<option>French</option>
+						<option>Hindi</option>
+						<option>Spanish</option>
+						<option>Mandarin</option>
+						<option>Swahili</option>
+						<option>Portuguese</option>
+						<option>Urdu</option>
+					</select>
+					<div class="form-actions" style="margin: 1rem 0;">
+						<button class="btn primary" onclick="handleTranslate()">Translate 🔄</button>
+					</div>
+					<label class="label" for="toText">📄 Translated text</label>
+					<textarea id="toText" class="textarea" rows="5" readonly placeholder="Translation will appear here..."></textarea>
+				</div>
+			</div>
+		</section>
+
+		<section id="chat" class="card section" style="display:none;">
+			<h2>🤖 Ask Our AI Assistant</h2>
+			<p class="section-lead">Get instant health guidance from our AI-powered medical assistant.</p>
+			<div id="chatLog" class="chat-log"></div>
+			<div class="chat-input-container" style="display: flex; gap: 1rem; margin-top: 1rem;">
+				<input id="chatInput" type="text" placeholder="Type your health question..." class="input" style="flex: 1;" onkeypress="handleChatKeyPress(event)" />
+				<button onclick="sendToBot()" class="btn primary">Send 💬</button>
+			</div>
+			<div class="chat-suggestions" style="margin-top: 1rem;">
+				<p class="muted" style="margin-bottom: 0.5rem;">Quick questions:</p>
+				<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+					<button class="btn ghost small" onclick="askQuickQuestion('What are the symptoms of a cold?')">Cold symptoms</button>
+					<button class="btn ghost small" onclick="askQuickQuestion('How to treat a headache?')">Headache treatment</button>
+					<button class="btn ghost small" onclick="askQuickQuestion('When should I see a doctor?')">When to see doctor</button>
+				</div>
+			</div>
+		</section>
+
+		<section id="emergency" class="card section" aria-labelledby="emergency-heading" style="display:none;">
+			<h2 id="emergency-heading" data-en="🚨 Emergency Mode" data-pt="🚨 Modo de Emergência" data-es="🚨 Modo de Emergencia" data-fr="🚨 Mode d'Urgence">🚨 Emergency Mode</h2>
+			<div class="emergency-status" id="emergencyStatus" style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+				<p style="margin: 0; font-weight: 600; color: #856404;" data-en="⚠️ Emergency services are available 24/7 in Maputo" data-pt="⚠️ Serviços de emergência estão disponíveis 24/7 em Maputo" data-es="⚠️ Los servicios de emergencia están disponibles 24/7 en Maputo" data-fr="⚠️ Les services d'urgence sont disponibles 24h/24 à Maputo">⚠️ Emergency services are available 24/7 in Maputo</p>
+			</div>
+			<div class="grid two">
+				<div class="panel">
+					<p class="alert strong" data-en="If you are in danger or having severe symptoms, call local emergency services immediately." data-pt="Se você estiver em perigo ou tendo sintomas graves, ligue para os serviços de emergência locais imediatamente." data-es="Si estás en peligro o tienes síntomas graves, llama a los servicios de emergencia locales inmediatamente." data-fr="Si vous êtes en danger ou avez des symptômes graves, appelez immédiatement les services d'urgence locaux.">If you are in danger or having severe symptoms, call local emergency services immediately.</p>
+					<div class="emergency-actions">
+						<div class="emergency-contact" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+							<h4 data-en="🚑 Emergency Contacts" data-pt="🚑 Contatos de Emergência" data-es="🚑 Contactos de Emergencia" data-fr="🚑 Contacts d'Urgence">🚑 Emergency Contacts</h4>
+							<p><strong data-en="Emergency Services:" data-pt="Serviços de Emergência:" data-es="Servicios de Emergencia:" data-fr="Services d'Urgence:">Emergency Services:</strong> <a href="tel:119" style="color: #dc3545; font-weight: bold;">119</a></p>
+							<p><strong data-en="Maputo Central Hospital:" data-pt="Hospital Central de Maputo:" data-es="Hospital Central de Maputo:" data-fr="Hôpital Central de Maputo:">Maputo Central Hospital:</strong> <a href="tel:+25821411100" style="color: #dc3545;">+258 21 411 100</a></p>
+							<p><strong data-en="Maputo Private Hospital:" data-pt="Hospital Privado de Maputo:" data-es="Hospital Privado de Maputo:" data-fr="Hôpital Privé de Maputo:">Maputo Private Hospital:</strong> <a href="tel:+25821483905" style="color: #dc3545;">+258 21 483 905</a></p>
+						</div>
+					<ul class="list">
+							<li data-en="Sends SOS with your location to your emergency contacts" data-pt="Envia SOS com sua localização para seus contatos de emergência" data-es="Envía SOS con tu ubicación a tus contactos de emergencia" data-fr="Envoie SOS avec votre localisation à vos contacts d'urgence">Sends SOS with your location to your emergency contacts</li>
+							<li data-en="Displays your medical data: blood type, allergies, past conditions" data-pt="Exibe seus dados médicos: tipo sanguíneo, alergias, condições passadas" data-es="Muestra tus datos médicos: tipo de sangre, alergias, condiciones pasadas" data-fr="Affiche vos données médicales: groupe sanguin, allergies, conditions passées">Displays your medical data: blood type, allergies, past conditions</li>
+							<li data-en="Offline first-aid instructions: CPR, burns, wounds" data-pt="Instruções de primeiros socorros offline: RCP, queimaduras, feridas" data-es="Instrucciones de primeros auxilios sin conexión: RCP, quemaduras, heridas" data-fr="Instructions de premiers secours hors ligne: RCP, brûlures, blessures">Offline first-aid instructions: CPR, burns, wounds</li>
+					</ul>
+						<a href="#" class="btn danger" onclick="triggerSOS()" data-en="🚨 Trigger SOS" data-pt="🚨 Ativar SOS" data-es="🚨 Activar SOS" data-fr="🚨 Déclencher SOS">🚨 Trigger SOS</a>
+					</div>
+				</div>
+				<div class="panel">
+					<h3 data-en="My Medical Info" data-pt="Minhas Informações Médicas" data-es="Mi Información Médica" data-fr="Mes Informations Médicales">My Medical Info</h3>
+					<div class="grid two compact">
+						<label class="label" data-en="Blood Type" data-pt="Tipo Sanguíneo" data-es="Tipo de Sangre" data-fr="Groupe Sanguin">
+							<input class="input" type="text" placeholder="O+" aria-label="Blood type">
+						</label>
+						<label class="label" data-en="Allergies" data-pt="Alergias" data-es="Alergias" data-fr="Allergies">
+							<input class="input" type="text" placeholder="Penicillin" aria-label="Allergies">
+						</label>
+						<label class="label" data-en="Conditions" data-pt="Condições" data-es="Condiciones" data-fr="Conditions">
+							<input class="input" type="text" placeholder="Asthma" aria-label="Past conditions">
+						</label>
+						<label class="label" data-en="Emergency Contact" data-pt="Contato de Emergência" data-es="Contacto de Emergencia" data-fr="Contact d'Urgence">
+							<input class="input" type="text" placeholder="+258 82 123 4567" aria-label="Emergency contact">
+						</label>
+					</div>
+					<div class="emergency-instructions" style="margin-top: 1rem; padding: 1rem; background: #e8f4fd; border-radius: 8px;">
+						<h4 data-en="🩹 Quick First Aid" data-pt="🩹 Primeiros Socorros Rápidos" data-es="🩹 Primeros Auxilios Rápidos" data-fr="🩹 Premiers Secours Rapides">🩹 Quick First Aid</h4>
+						<ul class="list small">
+							<li data-en="CPR: 30 compressions, 2 breaths" data-pt="RCP: 30 compressões, 2 respirações" data-es="RCP: 30 compresiones, 2 respiraciones" data-fr="RCP: 30 compressions, 2 respirations">CPR: 30 compressions, 2 breaths</li>
+							<li data-en="Burns: Cool with water, don't use ice" data-pt="Queimaduras: Resfriar com água, não usar gelo" data-es="Quemaduras: Enfriar con agua, no usar hielo" data-fr="Brûlures: Refroidir avec de l'eau, ne pas utiliser de glace">Burns: Cool with water, don't use ice</li>
+							<li data-en="Wounds: Apply pressure, elevate if possible" data-pt="Feridas: Aplicar pressão, elevar se possível" data-es="Heridas: Aplicar presión, elevar si es posible" data-fr="Blessures: Appliquer une pression, surélever si possible">Wounds: Apply pressure, elevate if possible</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="healthTimeline" class="card section" aria-labelledby="tracker-heading" style="display:none;">
+			<h2 id="tracker-heading">Symptom & Health Tracker</h2>
+			<div class="grid two">
+				<div class="panel">
+					<h3>History</h3>
+					<ul id="timelineList" class="timeline">
+						<li><span class="badge">Today</span> Headache • Severity 3/10 • Rest + fluids</li>
+						<li><span class="badge">Yesterday</span> Stomach ache • Severity 6/10 • OTC meds</li>
+						<li><span class="badge">Last week</span> Fever • Severity 5/10 • Doctor visit</li>
+					</ul>
+				</div>
+				<div class="panel">
+					<h3>Export</h3>
+					<p class="muted">Generate a PDF health summary to share with your doctor.</p>
+					<a class="btn ghost" href="#" onclick="downloadPDF()">Download Health Report (PDF)</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+		<section id="auth" class="card section" aria-labelledby="auth-heading" style="display:none;">
+		<h2 id="auth-heading">Login / Admin</h2>
+		<div id="login-form">
+			<h3>User Login</h3>
+			<label class="label">Username
+				<input class="input" type="text" id="username" placeholder="user" aria-label="Username">
+			</label>
+			<label class="label">Password
+				<input class="input" type="password" id="password" placeholder="password" aria-label="Password">
+			</label>
+			<button class="btn primary" onclick="login()">Login</button>
+			<p class="muted" style="margin-top: 0.5rem;">Demo: user/password, admin/adminpass</p>
+			<button class="btn ghost" onclick="showRegistrationForm()" style="margin-top: 1rem;">Register New Account</button>
+		</div>
+
+		<div id="registration-form" style="display:none;">
+			<h3>Register New Account</h3>
+			<label class="label">New Username
+				<input class="input" type="text" id="new-username" aria-label="New Username">
+			</label>
+			<label class="label">New Password
+				<input class="input" type="password" id="new-password" aria-label="New Password">
+			</label>
+			<label class="label">Role (user/admin)
+				<input class="input" type="text" id="new-role" value="user" aria-label="New User Role">
+			</label>
+			<button class="btn primary" onclick="register()">Register</button>
+			<button class="btn ghost" onclick="showLoginForm()">Back to Login</button>
+		</div>
+
+		<div id="user-dashboard" style="display:none;">
+			<h3>Welcome, <span id="user-username"></span>!</h3>
+			<p>This is your personalized health dashboard.</p>
+			<ul class="list">
+				<li>View your recent symptom checks.</li>
+				<li>Access your health timeline.</li>
+				<li>Manage your appointments.</li>
+			</ul>
+			<button class="btn ghost btn-logout" onclick="logout()">Logout</button>
+		</div>
+
+		<div id="admin-dashboard" style="display:none;">
+			<h3>Admin Dashboard</h3>
+			<p>Welcome, <span id="admin-username"></span>!</p>
+			<p class="alert strong">As an Admin, you have unlimited usage and full access to management features.</p>
+			<ul class="list">
+				<li>Manage Users (mock)</li>
+				<li>View All Health Reports (mock)</li>
+				<li>System Settings (mock)</li>
+				<li>Audit Logs (mock)</li>
+			</ul>
+
+			<h3>Registered Users</h3>
+			<ul id="admin-user-list" class="list">
+				<!-- User list will be populated here by JavaScript -->
+			</ul>
+			<button class="btn ghost btn-logout" onclick="logout()">Logout</button>
+		</div>
+	</section>
+
+	<section id="profile" class="card section" aria-labelledby="profile-heading" style="display:none;">
+		<h2 id="profile-heading">My Profile</h2>
+		<p><strong>Username:</strong> <span id="profile-username"></span></p>
+		<p><strong>Role:</strong> <span id="profile-role"></span></p>
+		<p>This is your personal health information area.</p>
+		<ul class="list">
+			<li>Review your health data securely.</li>
+			<li>Update your personal information.</li>
+		</ul>
+	</section>
+
+		<section id="appointments" class="card section" aria-labelledby="appointments-heading" style="display:none;">
+			<h2 id="appointments-heading" data-en="📅 Hospital Appointments & Reminders" data-pt="📅 Consultas Hospitalares e Lembretes" data-es="📅 Citas Hospitalarias y Recordatorios" data-fr="📅 Rendez-vous Hospitaliers et Rappels">📅 Hospital Appointments & Reminders</h2>
+			<p class="section-lead" data-en="Schedule and manage your hospital visits with our interactive calendar" data-pt="Agende e gerencie suas visitas hospitalares com nosso calendário interativo" data-es="Programa y gestiona tus visitas hospitalarias con nuestro calendario interactivo" data-fr="Planifiez et gérez vos visites hospitalières avec notre calendrier interactif">Schedule and manage your hospital visits with our interactive calendar</p>
+			
+			<div class="calendar-container">
+				<div class="calendar-header">
+					<button class="calendar-nav" onclick="changeMonth(-1)" data-en="← Previous" data-pt="← Anterior" data-es="← Anterior" data-fr="← Précédent">← Previous</button>
+					<h3 class="calendar-title" id="calendarTitle">January 2025</h3>
+					<button class="calendar-nav" onclick="changeMonth(1)" data-en="Next →" data-pt="Próximo →" data-es="Siguiente →" data-fr="Suivant →">Next →</button>
+				</div>
+				
+				<div class="calendar-grid">
+					<div class="calendar-day-header" data-en="Sun" data-pt="Dom" data-es="Dom" data-fr="Dim">Sun</div>
+					<div class="calendar-day-header" data-en="Mon" data-pt="Seg" data-es="Lun" data-fr="Lun">Mon</div>
+					<div class="calendar-day-header" data-en="Tue" data-pt="Ter" data-es="Mar" data-fr="Mar">Tue</div>
+					<div class="calendar-day-header" data-en="Wed" data-pt="Qua" data-es="Mié" data-fr="Mer">Wed</div>
+					<div class="calendar-day-header" data-en="Thu" data-pt="Qui" data-es="Jue" data-fr="Jeu">Thu</div>
+					<div class="calendar-day-header" data-en="Fri" data-pt="Sex" data-es="Vie" data-fr="Ven">Fri</div>
+					<div class="calendar-day-header" data-en="Sat" data-pt="Sáb" data-es="Sáb" data-fr="Sam">Sat</div>
+				</div>
+				
+				<div id="calendarDays" class="calendar-grid">
+					<!-- Calendar days will be generated by JavaScript -->
+				</div>
+			</div>
+			
+			<div class="appointment-form" id="appointmentForm" style="display: none;">
+				<h3 data-en="📝 Add New Appointment" data-pt="📝 Adicionar Nova Consulta" data-es="📝 Agregar Nueva Cita" data-fr="📝 Ajouter un Nouveau Rendez-vous">📝 Add New Appointment</h3>
+		<div class="grid two">
+					<div>
+						<label class="label" data-en="Hospital" data-pt="Hospital" data-es="Hospital" data-fr="Hôpital">Hospital</label>
+						<select class="input select" id="appointmentHospital">
+							<option data-en="Maputo Central Hospital" data-pt="Hospital Central de Maputo" data-es="Hospital Central de Maputo" data-fr="Hôpital Central de Maputo">Maputo Central Hospital</option>
+							<option data-en="Maputo Private Hospital" data-pt="Hospital Privado de Maputo" data-es="Hospital Privado de Maputo" data-fr="Hôpital Privé de Maputo">Maputo Private Hospital</option>
+							<option data-en="Hospital Geral de Mavalane" data-pt="Hospital Geral de Mavalane" data-es="Hospital Geral de Mavalane" data-fr="Hôpital Geral de Mavalane">Hospital Geral de Mavalane</option>
+							<option data-en="Hospital Geral Jose Macamo" data-pt="Hospital Geral Jose Macamo" data-es="Hospital Geral Jose Macamo" data-fr="Hôpital Geral Jose Macamo">Hospital Geral Jose Macamo</option>
+						</select>
+					</div>
+					<div>
+						<label class="label" data-en="Date" data-pt="Data" data-es="Fecha" data-fr="Date">Date</label>
+						<input class="input" type="date" id="appointmentDate">
+					</div>
+					<div>
+						<label class="label" data-en="Time" data-pt="Hora" data-es="Hora" data-fr="Heure">Time</label>
+						<input class="input" type="time" id="appointmentTime">
+					</div>
+					<div>
+						<label class="label" data-en="Department" data-pt="Departamento" data-es="Departamento" data-fr="Département">Department</label>
+						<select class="input select" id="appointmentDepartment">
+							<option data-en="General Medicine" data-pt="Medicina Geral" data-es="Medicina General" data-fr="Médecine Générale">General Medicine</option>
+							<option data-en="Emergency" data-pt="Emergência" data-es="Emergencia" data-fr="Urgence">Emergency</option>
+							<option data-en="Cardiology" data-pt="Cardiologia" data-es="Cardiología" data-fr="Cardiologie">Cardiology</option>
+							<option data-en="Pediatrics" data-pt="Pediatria" data-es="Pediatría" data-fr="Pédiatrie">Pediatrics</option>
+						</select>
+					</div>
+				</div>
+				<div>
+					<label class="label" data-en="Notes" data-pt="Notas" data-es="Notas" data-fr="Notes">Notes</label>
+					<textarea class="textarea" id="appointmentNotes" rows="3" placeholder="Any additional information about your appointment..."></textarea>
+				</div>
+				<div class="form-actions" style="margin-top: 1rem; display: flex; gap: 1rem;">
+					<button class="btn primary" onclick="saveAppointment()" data-en="💾 Save Appointment" data-pt="💾 Salvar Consulta" data-es="💾 Guardar Cita" data-fr="💾 Sauvegarder le Rendez-vous">💾 Save Appointment</button>
+					<button class="btn ghost" onclick="cancelAppointment()" data-en="❌ Cancel" data-pt="❌ Cancelar" data-es="❌ Cancelar" data-fr="❌ Annuler">❌ Cancel</button>
+				</div>
+			</div>
+			
+			<div class="appointment-list" id="appointmentList">
+				<h3 data-en="📋 Upcoming Appointments" data-pt="📋 Próximas Consultas" data-es="📋 Próximas Citas" data-fr="📋 Prochains Rendez-vous">📋 Upcoming Appointments</h3>
+				<div id="appointmentsContainer">
+					<!-- Appointments will be loaded here -->
+				</div>
+			</div>
+		</section>
+
+		<section id="wellness" class="card section" aria-labelledby="wellness-heading" style="display:none;">
+		<h2 id="wellness-heading" data-en="🌱 Wellness & Prevention" data-pt="🌱 Bem-estar e Prevenção" data-es="🌱 Bienestar y Prevención" data-fr="🌱 Bien-être et Prévention">🌱 Wellness & Prevention</h2>
+		<p class="section-lead" data-en="AI-powered health insights and personalized wellness recommendations" data-pt="Insights de saúde com IA e recomendações personalizadas de bem-estar" data-es="Insights de salud con IA y recomendaciones personalizadas de bienestar" data-fr="Insights de santé avec IA et recommandations personnalisées de bien-être">AI-powered health insights and personalized wellness recommendations</p>
+		
+		<div class="health-dashboard" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 2rem; border-radius: 16px; margin: 1.5rem 0;">
+			<h3 data-en="📊 Your Health Score" data-pt="📊 Sua Pontuação de Saúde" data-es="📊 Tu Puntuación de Salud" data-fr="📊 Votre Score de Santé">📊 Your Health Score</h3>
+			<div class="health-score-display" style="display: flex; align-items: center; gap: 2rem; margin: 1rem 0;">
+				<div class="score-circle" style="width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#28a745 0deg 252deg, #e9ecef 252deg 360deg); display: flex; align-items: center; justify-content: center; position: relative;">
+					<div style="width: 80px; height: 80px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: #28a745;">85</div>
+				</div>
+				<div>
+					<h4 data-en="Excellent Health!" data-pt="Saúde Excelente!" data-es="¡Salud Excelente!" data-fr="Excellente Santé!">Excellent Health!</h4>
+					<p data-en="Keep up the great work with your healthy habits" data-pt="Continue com o excelente trabalho com seus hábitos saudáveis" data-es="Continúa con el excelente trabajo con tus hábitos saludables" data-fr="Continuez le excellent travail avec vos habitudes saines">Keep up the great work with your healthy habits</p>
+				</div>
+			</div>
+		</div>
+		
+		<div class="grid three">
+			<div class="panel">
+				<h3 data-en="💧 Daily Health Tips" data-pt="💧 Dicas Diárias de Saúde" data-es="💧 Consejos Diarios de Salud" data-fr="💧 Conseils de Santé Quotidiens">💧 Daily Health Tips</h3>
+				<ul class="list">
+					<li data-en="Stay hydrated: Drink at least 8 glasses of water daily" data-pt="Mantenha-se hidratado: Beba pelo menos 8 copos de água diariamente" data-es="Mantente hidratado: Bebe al menos 8 vasos de agua diariamente" data-fr="Restez hydraté: Buvez au moins 8 verres d'eau par jour">Stay hydrated: Drink at least 8 glasses of water daily</li>
+					<li data-en="Eat balanced meals: Focus on whole foods, fruits, and vegetables" data-pt="Coma refeições balanceadas: Foque em alimentos integrais, frutas e vegetais" data-es="Come comidas balanceadas: Enfócate en alimentos integrales, frutas y vegetales" data-fr="Mangez des repas équilibrés: Concentrez-vous sur les aliments entiers, fruits et légumes">Eat balanced meals: Focus on whole foods, fruits, and vegetables</li>
+					<li data-en="Get enough sleep: Aim for 7-9 hours of quality sleep per night" data-pt="Durma o suficiente: Procure 7-9 horas de sono de qualidade por noite" data-es="Duerme lo suficiente: Apunta a 7-9 horas de sueño de calidad por noche" data-fr="Dormez suffisamment: Visez 7-9 heures de sommeil de qualité par nuit">Get enough sleep: Aim for 7-9 hours of quality sleep per night</li>
+				</ul>
+			</div>
+			<div class="panel">
+				<h3 data-en="🧘 Stress & Mindfulness" data-pt="🧘 Estresse e Atenção Plena" data-es="🧘 Estrés y Atención Plena" data-fr="🧘 Stress et Pleine Conscience">🧘 Stress & Mindfulness</h3>
+				<ul class="list">
+					<li data-en="Practice deep breathing exercises" data-pt="Pratique exercícios de respiração profunda" data-es="Practica ejercicios de respiración profunda" data-fr="Pratiquez des exercices de respiration profonde">Practice deep breathing exercises</li>
+					<li data-en="Engage in meditation or yoga" data-pt="Pratique meditação ou ioga" data-es="Practica meditación o yoga" data-fr="Pratiquez la méditation ou le yoga">Engage in meditation or yoga</li>
+					<li data-en="Take regular breaks to relax and recharge" data-pt="Faça pausas regulares para relaxar e recarregar" data-es="Toma descansos regulares para relajarte y recargar" data-fr="Prenez des pauses régulières pour vous détendre et vous ressourcer">Take regular breaks to relax and recharge</li>
+				</ul>
+			</div>
+			<div class="panel">
+				<h3 data-en="🏃 Exercise Routines" data-pt="🏃 Rotinas de Exercício" data-es="🏃 Rutinas de Ejercicio" data-fr="🏃 Routines d'Exercice">🏃 Exercise Routines</h3>
+			<ul class="list">
+					<li data-en="Aim for 30 minutes of moderate exercise most days" data-pt="Procure 30 minutos de exercício moderado na maioria dos dias" data-es="Apunta a 30 minutos de ejercicio moderado la mayoría de los días" data-fr="Visez 30 minutes d'exercice modéré la plupart des jours">Aim for 30 minutes of moderate exercise most days</li>
+					<li data-en="Combine cardio with strength training" data-pt="Combine cardio com treinamento de força" data-es="Combina cardio con entrenamiento de fuerza" data-fr="Combinez cardio avec musculation">Combine cardio with strength training</li>
+					<li data-en="Consult a professional for personalized plans" data-pt="Consulte um profissional para planos personalizados" data-es="Consulta a un profesional para planes personalizados" data-fr="Consultez un professionnel pour des plans personnalisés">Consult a professional for personalized plans</li>
+			</ul>
+			</div>
+		</div>
+		
+		<div class="ai-insights" style="background: #f8f9fa; padding: 2rem; border-radius: 12px; margin: 1.5rem 0; border-left: 4px solid #2c7be5;">
+			<h3 data-en="🤖 AI Health Insights" data-pt="🤖 Insights de Saúde com IA" data-es="🤖 Insights de Salud con IA" data-fr="🤖 Insights de Santé avec IA">🤖 AI Health Insights</h3>
+			<div class="insights-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+				<div class="insight-card" style="background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+					<h4 data-en="💡 Personalized Recommendation" data-pt="💡 Recomendação Personalizada" data-es="💡 Recomendación Personalizada" data-fr="💡 Recommandation Personnalisée">💡 Personalized Recommendation</h4>
+					<p data-en="Based on your recent symptoms, consider increasing your water intake and getting more rest" data-pt="Com base nos seus sintomas recentes, considere aumentar sua ingestão de água e descansar mais" data-es="Basado en tus síntomas recientes, considera aumentar tu ingesta de agua y descansar más" data-fr="Basé sur vos symptômes récents, considérez augmenter votre consommation d'eau et vous reposer davantage">Based on your recent symptoms, consider increasing your water intake and getting more rest</p>
+				</div>
+				<div class="insight-card" style="background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+					<h4 data-en="📈 Health Trend" data-pt="📈 Tendência de Saúde" data-es="📈 Tendencia de Salud" data-fr="📈 Tendance de Santé">📈 Health Trend</h4>
+					<p data-en="Your health score has improved by 15% this month. Great job!" data-pt="Sua pontuação de saúde melhorou 15% este mês. Ótimo trabalho!" data-es="Tu puntuación de salud ha mejorado 15% este mes. ¡Buen trabajo!" data-fr="Votre score de santé s'est amélioré de 15% ce mois. Excellent travail!">Your health score has improved by 15% this month. Great job!</p>
+				</div>
+				<div class="insight-card" style="background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+					<h4 data-en="⚠️ Health Alert" data-pt="⚠️ Alerta de Saúde" data-es="⚠️ Alerta de Salud" data-fr="⚠️ Alerte de Santé">⚠️ Health Alert</h4>
+					<p data-en="Remember to schedule your annual check-up. It's been 11 months since your last visit" data-pt="Lembre-se de agendar seu check-up anual. Faz 11 meses desde sua última visita" data-es="Recuerda programar tu chequeo anual. Han pasado 11 meses desde tu última visita" data-fr="N'oubliez pas de programmer votre bilan de santé annuel. Cela fait 11 mois depuis votre dernière visite">Remember to schedule your annual check-up. It's been 11 months since your last visit</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="challenges" class="card section" aria-labelledby="challenges-heading" style="display:none;">
+		<h2 id="challenges-heading" data-en="🏆 Health Challenges" data-pt="🏆 Desafios de Saúde" data-es="🏆 Desafíos de Salud" data-fr="🏆 Défis de Santé">🏆 Health Challenges</h2>
+		<p class="section-lead" data-en="Complete daily health challenges to earn points and improve your wellness score" data-pt="Complete desafios diários de saúde para ganhar pontos e melhorar sua pontuação de bem-estar" data-es="Completa desafíos diarios de salud para ganar puntos y mejorar tu puntuación de bienestar" data-fr="Complétez des défis de santé quotidiens pour gagner des points et améliorer votre score de bien-être">Complete daily health challenges to earn points and improve your wellness score</p>
+		
+		<div class="challenge-stats" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 16px; margin: 1.5rem 0; text-align: center;">
+			<h3 data-en="🎯 Your Progress" data-pt="🎯 Seu Progresso" data-es="🎯 Tu Progreso" data-fr="🎯 Votre Progrès">🎯 Your Progress</h3>
+			<div style="display: flex; justify-content: space-around; margin: 1rem 0;">
+				<div>
+					<div style="font-size: 2rem; font-weight: bold;">1,250</div>
+					<div data-en="Points Earned" data-pt="Pontos Ganhos" data-es="Puntos Ganados" data-fr="Points Gagnés">Points Earned</div>
+				</div>
+				<div>
+					<div style="font-size: 2rem; font-weight: bold;">12</div>
+					<div data-en="Challenges Completed" data-pt="Desafios Completados" data-es="Desafíos Completados" data-fr="Défis Complétés">Challenges Completed</div>
+				</div>
+				<div>
+					<div style="font-size: 2rem; font-weight: bold;">5</div>
+					<div data-en="Day Streak" data-pt="Sequência de Dias" data-es="Racha de Días" data-fr="Série de Jours">Day Streak</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="challenges-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+			<div class="challenge-card" style="background: white; border: 2px solid #28a745; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+					<h4 data-en="💧 Hydration Challenge" data-pt="💧 Desafio de Hidratação" data-es="💧 Desafío de Hidratación" data-fr="💧 Défi d'Hydratation">💧 Hydration Challenge</h4>
+					<span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">+50 pts</span>
+				</div>
+				<p data-en="Drink 8 glasses of water today" data-pt="Beba 8 copos de água hoje" data-es="Bebe 8 vasos de agua hoy" data-fr="Buvez 8 verres d'eau aujourd'hui">Drink 8 glasses of water today</p>
+				<div style="background: #e9ecef; height: 8px; border-radius: 4px; margin: 1rem 0;">
+					<div style="background: #28a745; height: 100%; width: 75%; border-radius: 4px;"></div>
+				</div>
+				<p style="margin: 0; font-size: 0.9rem; color: #666;" data-en="6/8 glasses completed" data-pt="6/8 copos completados" data-es="6/8 vasos completados" data-fr="6/8 verres complétés">6/8 glasses completed</p>
+			</div>
+			
+			<div class="challenge-card" style="background: white; border: 2px solid #ffc107; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+					<h4 data-en="🚶 Walking Challenge" data-pt="🚶 Desafio de Caminhada" data-es="🚶 Desafío de Caminata" data-fr="🚶 Défi de Marche">🚶 Walking Challenge</h4>
+					<span style="background: #ffc107; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">+100 pts</span>
+				</div>
+				<p data-en="Walk 10,000 steps today" data-pt="Caminhe 10.000 passos hoje" data-es="Camina 10,000 pasos hoy" data-fr="Marchez 10 000 pas aujourd'hui">Walk 10,000 steps today</p>
+				<div style="background: #e9ecef; height: 8px; border-radius: 4px; margin: 1rem 0;">
+					<div style="background: #ffc107; height: 100%; width: 60%; border-radius: 4px;"></div>
+				</div>
+				<p style="margin: 0; font-size: 0.9rem; color: #666;" data-en="6,000/10,000 steps" data-pt="6.000/10.000 passos" data-es="6,000/10,000 pasos" data-fr="6 000/10 000 pas">6,000/10,000 steps</p>
+			</div>
+			
+			<div class="challenge-card" style="background: white; border: 2px solid #17a2b8; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+					<h4 data-en="😴 Sleep Challenge" data-pt="😴 Desafio de Sono" data-es="😴 Desafío de Sueño" data-fr="😴 Défi de Sommeil">😴 Sleep Challenge</h4>
+					<span style="background: #17a2b8; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">+75 pts</span>
+				</div>
+				<p data-en="Get 8 hours of sleep tonight" data-pt="Durma 8 horas esta noite" data-es="Duerme 8 horas esta noche" data-fr="Dormez 8 heures cette nuit">Get 8 hours of sleep tonight</p>
+				<div style="background: #e9ecef; height: 8px; border-radius: 4px; margin: 1rem 0;">
+					<div style="background: #17a2b8; height: 100%; width: 0%; border-radius: 4px;"></div>
+				</div>
+				<p style="margin: 0; font-size: 0.9rem; color: #666;" data-en="Challenge starts at bedtime" data-pt="Desafio começa na hora de dormir" data-es="El desafío comienza a la hora de dormir" data-fr="Le défi commence à l'heure du coucher">Challenge starts at bedtime</p>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer" role="contentinfo">
+		<div class="grid three compact">
+			<div>
+				<h4>About</h4>
+				<p class="muted">Multilingual, location-aware health assistant for everyone.</p>
+			</div>
+			<div>
+				<h4>Legal</h4>
+				<ul class="list small">
+					<li>Privacy • HIPAA/GDPR</li>
+					<li>Terms of Use</li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact</h4>
+				<ul class="list small">
+					<li>Email support</li>
+					<li>Careers</li>
+				</ul>
+			</div>
+		</div>
+		<p class="copyright">© 2025 MediCare AI</p>
+	</footer>
+</div>
+
+<script>
+// App state
+window.medicareState = {
+	answers: {},
+	currentQuestion: 0,
+	totalQuestions: 7
+};
+
+function initQuestionnaire(){
+	const cards = Array.from(document.querySelectorAll('.question-card'));
+	cards.forEach((card, index) => {
+		card.dataset.index = String(index);
+		const optionButtons = Array.from(card.querySelectorAll('.option-button'));
+		const nextBtn = card.querySelector('.next-button');
+		const rangeInput = card.querySelector('input[type="range"]');
+
+		optionButtons.forEach(btn => {
+			btn.addEventListener('click', () => handleOptionClick(card, btn));
+		});
+
+		if(rangeInput && nextBtn){
+			// Enable next when slider moved
+			rangeInput.addEventListener('input', () => {
+				nextBtn.disabled = false;
+				nextBtn.classList.add('enabled');
+				const qIndex = card.dataset.index;
+				window.medicareState.answers[qIndex] = [String(rangeInput.value)];
+				
+				// Update pain value display
+				const painValue = document.getElementById('pain-value');
+				if (painValue) {
+					painValue.textContent = rangeInput.value;
+				}
+			});
+		}
+
+		if(nextBtn){
+			nextBtn.addEventListener('click', () => handleNext(card));
+		}
+	});
+
+	// Start button triggers questionnaire and focuses first question
+	const startBtn = document.getElementById('startQuestionnaireBtn');
+	if(startBtn){
+		startBtn.addEventListener('click', () => {
+			showQuestion(0);
+		});
+	}
+
+	// Restart button clears state and restarts
+	const restartBtn = document.getElementById('restartBtn');
+	if(restartBtn){
+		restartBtn.addEventListener('click', () => {
+			window.medicareState.answers = {};
+			window.medicareState.currentQuestion = 0;
+			document.getElementById('diagnosis').style.display = 'none';
+			showQuestion(0);
+			document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth' });
+		});
+	}
+
+	// Initialize view to first question
+	// showQuestion(0); // This is now handled by initial page load logic or section specific calls
+	updateNavLinks(); // Initialize navigation links display
+
+	// Initial display: show Home and Auth if not logged in, otherwise show user's dashboard
+	if (!currentUser) {
+		showSection('home'); // Show home section by default
+		document.getElementById('auth').style.display = 'block'; // Show login/register form
+		document.getElementById('login-form').style.display = 'block';
+		document.getElementById('registration-form').style.display = 'none';
+	} else {
+		// If a user is already logged in (e.g., retained session, though mock here), show their dashboard
+		if (currentUser.role === 'admin') {
+			showSection('admin-dashboard');
+			renderUserList();
+		} else {
+			showSection('user-dashboard');
+		}
+	}
+
+	// Smooth scrolling for navigation links
+	document.querySelectorAll('nav a').forEach(anchor => {
+		anchor.addEventListener('click', function (e) {
+			e.preventDefault();
+			const targetId = this.getAttribute('href').substring(1);
+			// Use the new showSection function
+			showSection(targetId);
+
+			if (targetId === 'questionnaire') {
+				showQuestion(0);
+			}
+		});
+	});
+
+}
+
+function showQuestion(index){
+	const cards = Array.from(document.querySelectorAll('.question-card'));
+	cards.forEach((card, i) => {
+		const isActive = i === index;
+		card.style.display = isActive ? 'block' : 'none';
+		// Add/remove active class for animation
+		if (isActive) {
+			card.classList.add('active');
+		} else {
+			card.classList.remove('active');
+		}
+		if(isActive){
+			const nextBtn = card.querySelector('.next-button');
+			const hasRange = !!card.querySelector('input[type="range"]');
+			if(nextBtn){
+				nextBtn.disabled = hasRange ? false : true;
+				nextBtn.classList.toggle('enabled', hasRange);
+			}
+		}
+	});
+	
+	// Update progress bar
+	updateProgressBar(index);
+	window.medicareState.currentQuestion = index;
+}
+
+function updateProgressBar(currentIndex) {
+	const totalQuestions = document.querySelectorAll('.question-card').length;
+	const progressFill = document.getElementById('progress-fill');
+	const currentQuestionSpan = document.getElementById('current-question');
+	const totalQuestionsSpan = document.getElementById('total-questions');
+	
+	if (progressFill) {
+		const progress = ((currentIndex + 1) / totalQuestions) * 100;
+		progressFill.style.width = progress + '%';
+	}
+	
+	if (currentQuestionSpan) {
+		currentQuestionSpan.textContent = currentIndex + 1;
+	}
+	
+	if (totalQuestionsSpan) {
+		totalQuestionsSpan.textContent = totalQuestions;
+	}
+}
+
+function handleOptionClick(card, button){
+	const isMulti = card.dataset.multi === 'true';
+	const optionButtons = Array.from(card.querySelectorAll('.option-button'));
+	const nextBtn = card.querySelector('.next-button');
+
+	if(isMulti){
+		button.classList.toggle('selected');
+	} else {
+		optionButtons.forEach(b => b.classList.remove('selected'));
+		button.classList.add('selected');
+	}
+
+	const selectedTexts = optionButtons
+		.filter(b => b.classList.contains('selected'))
+		.map(b => b.textContent.trim());
+
+	if(nextBtn){
+		nextBtn.disabled = selectedTexts.length === 0;
+		nextBtn.classList.toggle('enabled', selectedTexts.length > 0);
+	}
+
+	const qIndex = card.dataset.index;
+	window.medicareState.answers[qIndex] = selectedTexts;
+}
+
+function handleNext(card){
+	const allCards = Array.from(document.querySelectorAll('.question-card'));
+	const idx = parseInt(card.dataset.index || '0', 10);
+	const nextIndex = idx + 1;
+	const hasNext = nextIndex < allCards.length;
+	if(hasNext){
+		showQuestion(nextIndex);
+		document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth' });
+	} else {
+		renderDiagnosis();
+		logSymptomToTimeline(); // Call after rendering diagnosis
+
+		// Populate and show the summary section
+		const answers = window.medicareState.answers;
+		const symptoms = [answers['0'] || [], answers['1'] === 'Yes' ? ['fever'] : [], answers['2'] === 'Yes' ? ['cough'] : [], answers['4'] === 'Yes' ? ['nausea/vomiting'] : [], answers['6'] || []].flat().filter(Boolean).join(', ') || 'N/A';
+		const conditions = document.getElementById('likelyConditionsList').textContent || 'N/A';
+		const urgency = document.getElementById('urgencyList').textContent || 'N/A';
+		const actions = document.getElementById('whatToDoList').textContent || 'N/A';
+		
+		// Update summary with current language
+		updateSummaryContent(symptoms, conditions, urgency, actions);
+		document.getElementById('summary').style.display = 'block';
+		document.getElementById('summary').scrollIntoView({ behavior: 'smooth' });
+
+		document.getElementById('diagnosis').style.display = 'block';
+		document.getElementById('diagnosis').scrollIntoView({ behavior: 'smooth' });
+	}
+}
+
+function renderDiagnosis(){
+	const answers = window.medicareState.answers;
+	const likelyConditionsList = document.getElementById('likelyConditionsList');
+	const whatToDoList = document.getElementById('whatToDoList');
+	const urgencyList = document.getElementById('urgencyList');
+	const severityText = document.getElementById('conditionSeverityText');
+	const redFlagsText = document.getElementById('redFlagsText');
+
+	// Basic heuristic demo
+	const locationAns = (answers['0'] || [])[0] || '';
+	const feverYes = (answers['1'] || [])[0] === 'Yes';
+	const coughYes = (answers['2'] || [])[0] === 'Yes';
+	const painLevel = parseInt(((answers['3'] || [])[0] || '0'), 10) || 0;
+	const nauseaYes = (answers['4'] || [])[0] === 'Yes';
+	const duration = (answers['5'] || [])[0] || '';
+	const extras = answers['6'] || [];
+
+	const conditions = [];
+	if (locationAns === 'Chest' && coughYes && feverYes) {
+	  conditions.push('Chest Infection (likely)');
+	}
+	if (painLevel >= 8 && locationAns === 'Head') {
+	  conditions.push('Migraine or Tension Headache');
+	}
+	if (extras.includes('Shortness of breath') && feverYes) {
+	  conditions.push('COVID-19 or Pneumonia (possible)');
+	}
+	if(conditions.length === 0) conditions.push('Non-specific illness');
+
+	const actions = [
+		'Hydrate well and rest',
+		'Consider over-the-counter pain relief if appropriate',
+		'Eat light meals, avoid oily/spicy foods'
+	];
+	if(coughYes) actions.push('Use honey/lozenges and monitor breathing');
+	if(feverYes) actions.push('Use antipyretics as indicated and check temperature');
+
+	// Use dynamic emergency advice
+	const symptoms = [locationAns, feverYes ? 'Fever' : '', coughYes ? 'Cough' : '', nauseaYes ? 'Nausea' : '', ...extras].filter(Boolean);
+	const dynamicAdvice = getDynamicEmergencyAdvice(symptoms, painLevel, locationAns);
+
+	const urgency = [];
+	if(painLevel >= 8 || (locationAns === 'Chest' && extras.includes('Shortness of breath'))){
+		urgency.push('Seek urgent care now');
+		urgency.push(...dynamicAdvice.slice(0, 3)); // Add top 3 dynamic advice items
+	} else if(duration === 'More than 3 days'){
+		urgency.push('See a doctor within 24–48 hours');
+		urgency.push(...dynamicAdvice.slice(0, 2)); // Add top 2 dynamic advice items
+	} else {
+		urgency.push('Home care and monitor symptoms');
+		urgency.push(...dynamicAdvice.slice(0, 1)); // Add top 1 dynamic advice item
+	}
+
+	// Render
+	function fillList(el, items){
+		el.innerHTML = '';
+		items.forEach(text => {
+			const li = document.createElement('li');
+			li.textContent = text;
+			el.appendChild(li);
+		});
+	}
+
+	fillList(likelyConditionsList, conditions);
+	fillList(whatToDoList, actions);
+	fillList(urgencyList, urgency);
+	severityText.textContent = painLevel >= 7 ? 'Likely moderate to severe.' : 'Likely mild to moderate.';
+	redFlagsText.textContent = 'Red flags: chest pain, difficulty breathing, vision loss.';
+}
+
+function logSymptomToTimeline(){
+  const summary = document.createElement('li');
+  const now = new Date().toLocaleDateString();
+  const pain = window.medicareState.answers['3']?.[0] || '-';
+  const mainSymptom = window.medicareState.answers['0']?.[0] || 'N/A';
+  summary.innerHTML = `<span class="badge">${now}</span> ${mainSymptom} • Pain level: ${pain}`;
+  document.getElementById('timelineList').appendChild(summary);
+}
+
+document.addEventListener('DOMContentLoaded', initQuestionnaire);
+
+// Dark/Light Mode Toggle
+const themeToggle = document.getElementById('themeToggle');
+const appDiv = document.querySelector('.app');
+
+// Load theme preference from local storage or default to light
+const savedTheme = localStorage.getItem('theme') || 'light';
+if (savedTheme === 'dark') {
+  appDiv.setAttribute('data-theme', 'dark');
+  themeToggle.checked = true;
+} else {
+  appDiv.setAttribute('data-theme', 'light');
+  themeToggle.checked = false;
+}
+
+// Listen for changes on the toggle switch
+themeToggle.addEventListener('change', () => {
+  if (themeToggle.checked) {
+    appDiv.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+  } else {
+    appDiv.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+  }
+});
+
+
+async function sendToBot() {
+  const input = document.getElementById('chatInput');
+  const userText = input.value.trim();
+  const log = document.getElementById('chatLog');
+
+  if (!userText) return;
+
+  // Display user message
+  const userMsg = `<div class="chat-bubble user">${userText}</div>`;
+  log.innerHTML += userMsg;
+  input.value = '';
+
+  // Add placeholder for AI response
+  const botMsgContainer = document.createElement('div');
+  botMsgContainer.classList.add('chat-bubble', 'bot');
+  botMsgContainer.textContent = 'Thinking...';
+  log.appendChild(botMsgContainer);
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer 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"
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        messages: [
+          {
+            role: "system",
+            content: "You are MediCare AI, a kind and factual assistant that helps explain health information in a safe, simple way. Always remind users to consult healthcare professionals for medical advice."
+          },
+          {
+            role: "user",
+            content: userText
+          }
+        ],
+        max_tokens: 300,
+        temperature: 0.7
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const botReply = data.choices?.[0]?.message?.content || "Sorry, I couldn't understand that.";
+    botMsgContainer.textContent = botReply;
+  } catch (error) {
+    console.error('Chat error:', error);
+    if (error.message.includes('API Error: 401')) {
+      botMsgContainer.textContent = "❌ API authentication failed. Please check the API key configuration.";
+    } else if (error.message.includes('API Error: 429')) {
+      botMsgContainer.textContent = "⚠️ Rate limit exceeded. Please try again in a moment.";
+    } else {
+      botMsgContainer.textContent = "❌ Error connecting to AI service. Please check your internet connection.";
+    }
+  }
+
+  log.scrollTop = log.scrollHeight;
+}
+
+function downloadPDF() {
+  const doc = new jsPDF(); // Include jsPDF library
+  doc.text("Your MediCare AI Report", 10, 10);
+  doc.text("Symptoms: " + (window.medicareState.answers['0'] || []).join(', '), 10, 20);
+  doc.text("Pain level: " + (window.medicareState.answers['3'] || []).join(), 10, 30);
+  doc.save("MediCare_Report.pdf");
+}
+
+async function handleTranslate() {
+  const fromText = document.getElementById('fromText').value.trim();
+  const toLang = document.getElementById('toLang').value;
+  const toText = document.getElementById('toText');
+
+  if (!fromText) {
+    toText.value = "Please type something to translate.";
+    return;
+  }
+
+  toText.value = "Translating...";
+
+  try {
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer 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"
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        messages: [
+          {
+            role: "system",
+            content: `You are a professional medical translator. Translate the user's text to ${toLang}. Keep medical terminology accurate and natural. If the text contains medical terms, ensure they are properly translated for the target language.`
+          },
+          {
+            role: "user",
+            content: fromText
+          }
+        ],
+        max_tokens: 500,
+        temperature: 0.3
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const translated = data.choices?.[0]?.message?.content || "Could not translate.";
+    toText.value = translated;
+
+    // Optional: update app language if English ↔ Portuguese
+    if (toLang === "Portuguese" || toLang === "English") {
+      changeAppLanguage(toLang);
+    }
+  } catch (error) {
+    console.error('Translation error:', error);
+    if (error.message.includes('API Error: 401')) {
+      toText.value = "❌ API authentication failed. Please check the API key configuration.";
+    } else if (error.message.includes('API Error: 429')) {
+      toText.value = "⚠️ Rate limit exceeded. Please try again in a moment.";
+    } else {
+      toText.value = "❌ Error connecting to translator. Please check your internet connection.";
+    }
+  }
+}
+
+function changeAppLanguage(language) {
+  // This function can be expanded to change the entire app's language
+  // For now, it's a placeholder for future multilingual support
+  console.log(`App language changed to: ${language}`);
+  // Future implementation could include:
+  // - Changing all text elements to the selected language
+  // - Updating navigation labels
+  // - Modifying form placeholders
+}
+
+function askQuickQuestion(question) {
+  const chatInput = document.getElementById('chatInput');
+  if (chatInput) {
+    chatInput.value = question;
+    sendToBot();
+  }
+}
+
+function setTranslationExample(text) {
+  const fromText = document.getElementById('fromText');
+  if (fromText) {
+    fromText.value = text;
+  }
+}
+
+function handleChatKeyPress(event) {
+  if (event.key === 'Enter') {
+    sendToBot();
+  }
+}
+
+// Language Management System
+let currentLanguage = 'en';
+
+const translations = {
+  en: {
+    flag: '🇺🇸',
+    name: 'English',
+    // Add more translations as needed
+  },
+  pt: {
+    flag: '🇵🇹',
+    name: 'Português',
+  },
+  es: {
+    flag: '🇪🇸',
+    name: 'Español',
+  },
+  fr: {
+    flag: '🇫🇷',
+    name: 'Français',
+  }
+};
+
+function toggleLanguageMenu() {
+  const menu = document.getElementById('languageMenu');
+  menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+}
+
+function changeLanguage(lang) {
+  currentLanguage = lang;
+  
+  // Update language button
+  const currentLangFlag = document.getElementById('currentLangFlag');
+  const currentLangText = document.getElementById('currentLangText');
+  
+  if (currentLangFlag && currentLangText) {
+    currentLangFlag.textContent = translations[lang].flag;
+    currentLangText.textContent = translations[lang].name;
+  }
+  
+  // Update all elements with data attributes
+  document.querySelectorAll('[data-en]').forEach(element => {
+    const text = element.getAttribute(`data-${lang}`);
+    if (text) {
+      element.textContent = text;
+    }
+  });
+  
+  // Close language menu
+  document.getElementById('languageMenu').style.display = 'none';
+  
+  // Save language preference
+  localStorage.setItem('appLanguage', lang);
+  
+  // Update app language for translation function
+  changeAppLanguage(lang);
+}
+
+// Load saved language on page load
+document.addEventListener('DOMContentLoaded', function() {
+  const savedLang = localStorage.getItem('appLanguage') || 'en';
+  changeLanguage(savedLang);
+  
+  // Initialize voice assistant
+  initVoiceAssistant();
+});
+
+// Close language menu when clicking outside
+document.addEventListener('click', function(event) {
+  const languageSwitcher = document.querySelector('.language-switcher');
+  const languageMenu = document.getElementById('languageMenu');
+  
+  if (!languageSwitcher.contains(event.target)) {
+    languageMenu.style.display = 'none';
+  }
+});
+
+// Mock user data storage (for frontend demo only)
+const mockUsers = [
+  { username: 'user', password: 'password', role: 'user' },
+  { username: 'admin', password: 'adminpass', role: 'admin' }
+];
+
+let currentUser = null; // To keep track of the logged-in user
+
+function updateNavLinks() {
+  const loginNavLink = document.getElementById('login-nav-link');
+  const profileNavLink = document.getElementById('profile-nav-link');
+  const navLinks = document.querySelectorAll('.nav a');
+
+  // Hide all content sections initially (except for the one being shown by showSection)
+  document.querySelectorAll('main > section, #auth').forEach(section => {
+    if (section.id !== 'home' && section.id !== 'auth') { // Keep home and auth as default visibility if no user
+        section.style.display = 'none';
+    }
+  });
+
+  if (currentUser) {
+    loginNavLink.style.display = 'none';
+    profileNavLink.style.display = 'block';
+    document.getElementById('profile-username').textContent = currentUser.username;
+    document.getElementById('profile-role').textContent = currentUser.role;
+
+    // Show relevant links based on role
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === '#home' || href === '#profile' || href === '#emergency' || href === '#translate' || href === '#questionnaire' || href === '#summary' || href === '#diagnosis' || href === '#finder' || href === '#appointments' || href === '#chat' || href === '#healthTimeline' || href === '#challenges' || href === '#wellness') {
+        link.style.display = 'block'; // All features for logged-in users
+      } else if (href === '#auth') {
+        link.style.display = 'none';
+      }
+      // Admin specific links could be handled here if needed, e.g., an 'Admin' link
+    });
+
+    // Show appropriate dashboard
+    if (currentUser.role === 'admin') {
+        showSection('admin-dashboard');
+        document.getElementById('admin-dashboard').style.display = 'block';
+        renderUserList();
+    } else {
+        showSection('user-dashboard');
+        document.getElementById('user-dashboard').style.display = 'block';
+    }
+
+  } else {
+    loginNavLink.style.display = 'block';
+    profileNavLink.style.display = 'none';
+
+    // Hide all features, only show home and login
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === '#home' || href === '#auth') {
+        link.style.display = 'block';
+      } else {
+        link.style.display = 'none';
+      }
+    });
+
+    // Show login form by default if not logged in
+    showSection('auth');
+    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('registration-form').style.display = 'none';
+
+  }
+}
+
+function login() {
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const loginForm = document.getElementById('login-form');
+  const userDashboard = document.getElementById('user-dashboard');
+  const adminDashboard = document.getElementById('admin-dashboard');
+  const adminUsernameSpan = document.getElementById('admin-username');
+  const userUsernameSpan = document.getElementById('user-username');
+
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+
+  const foundUser = mockUsers.find(u => u.username === username && u.password === password);
+
+  if (foundUser) {
+    currentUser = foundUser;
+    alert(`Logged in as ${currentUser.username} (${currentUser.role})!`);
+    loginForm.style.display = 'none';
+    if (currentUser.role === 'admin') {
+      adminDashboard.style.display = 'block';
+      adminUsernameSpan.textContent = currentUser.username;
+      renderUserList(); // Populate user list for admin
+      showSection('admin-dashboard'); // Redirect admin to admin dashboard
+    } else {
+      userDashboard.style.display = 'block';
+      userUsernameSpan.textContent = currentUser.username;
+      showSection('user-dashboard'); // Redirect user to user dashboard
+    }
+    updateNavLinks(); // Update navigation links after login
+  } else {
+    alert('Invalid credentials.');
+  }
+}
+
+function showRegistrationForm() {
+  const loginForm = document.getElementById('login-form');
+  const registrationForm = document.getElementById('registration-form');
+  loginForm.style.display = 'none';
+  registrationForm.style.display = 'block';
+}
+
+function showLoginForm() {
+  const loginForm = document.getElementById('login-form');
+  const registrationForm = document.getElementById('registration-form');
+  loginForm.style.display = 'block';
+  registrationForm.style.display = 'none';
+}
+
+function register() {
+  const newUsernameInput = document.getElementById('new-username');
+  const newPasswordInput = document.getElementById('new-password');
+  const newRoleInput = document.getElementById('new-role');
+  const registrationForm = document.getElementById('registration-form');
+  const loginForm = document.getElementById('login-form');
+  const userDashboard = document.getElementById('user-dashboard');
+  const adminDashboard = document.getElementById('admin-dashboard');
+  const userUsernameSpan = document.getElementById('user-username');
+  const adminUsernameSpan = document.getElementById('admin-username');
+
+  const username = newUsernameInput.value.trim();
+  const password = newPasswordInput.value.trim();
+  const role = newRoleInput.value.trim();
+
+  if (!username || !password || !role) {
+    alert('Please fill in all registration fields.');
+    return;
+  }
+
+  if (mockUsers.some(u => u.username === username)) {
+    alert('Username already exists. Please choose another.');
+    return;
+  }
+
+  mockUsers.push({ username: username, password: password, role: role });
+  alert(`User "${username}" registered successfully!`);
+  registrationForm.style.display = 'none';
+  loginForm.style.display = 'block';
+  if (role === 'admin') {
+    adminDashboard.style.display = 'block';
+    adminUsernameSpan.textContent = username;
+    showSection('admin-dashboard'); // Redirect admin to admin dashboard
+  } else {
+    userDashboard.style.display = 'block';
+    userUsernameSpan.textContent = username;
+    showSection('user-dashboard'); // Redirect user to user dashboard
+  }
+  updateNavLinks(); // Update navigation links after registration
+
+  // Refresh user list if admin is logged in
+  if (currentUser && currentUser.role === 'admin') {
+    renderUserList();
+  }
+}
+
+function logout() {
+  currentUser = null;
+  const loginForm = document.getElementById('login-form');
+  const userDashboard = document.getElementById('user-dashboard');
+  const adminDashboard = document.getElementById('admin-dashboard');
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+
+  loginForm.style.display = 'block';
+  userDashboard.style.display = 'none';
+  adminDashboard.style.display = 'none';
+  usernameInput.value = '';
+  passwordInput.value = '';
+  alert('Logged out.');
+  updateNavLinks(); // Update navigation links after logout
+}
+
+function triggerSOS() {
+  const currentTime = new Date().toLocaleTimeString();
+  const location = "Maputo, Mozambique";
+  
+  // Simulate getting user's location (in real app, would use GPS)
+  const userLocation = {
+    latitude: -25.9692,
+    longitude: 32.5732,
+    address: "Maputo Central, Mozambique"
+  };
+  
+  const sosMessage = `🚨 EMERGENCY SOS ALERT 🚨
+Time: ${currentTime}
+Location: ${location}
+GPS: ${userLocation.latitude}, ${userLocation.longitude}
+Status: Medical emergency assistance needed
+Nearest Hospital: Maputo Central Hospital (2.1 km)
+Emergency Services: 119
+
+This is an automated emergency alert from MediCare AI.`;
+
+  // In a real app, this would send to emergency contacts
+  if (navigator.share) {
+    navigator.share({
+      title: 'EMERGENCY SOS ALERT',
+      text: sosMessage
+    });
+  } else {
+    // Fallback: copy to clipboard and show alert
+    navigator.clipboard.writeText(sosMessage).then(() => {
+      alert(`🚨 SOS ALERT SENT! 🚨\n\nTime: ${currentTime}\nLocation: ${location}\n\nEmergency message copied to clipboard.\n\nCall 119 immediately for emergency services!`);
+    });
+  }
+  
+  // Update emergency status
+  const statusElement = document.getElementById('emergencyStatus');
+  if (statusElement) {
+    statusElement.style.background = '#f8d7da';
+    statusElement.style.borderColor = '#f5c6cb';
+    statusElement.innerHTML = '<p style="margin: 0; font-weight: 600; color: #721c24;">🚨 SOS ALERT ACTIVE - Emergency services notified!</p>';
+  }
+}
+
+// Helper function to show/hide sections
+function showSection(sectionId) {
+  document.querySelectorAll('main > section, #auth').forEach(section => {
+    section.style.display = 'none';
+  });
+  const targetSection = document.getElementById(sectionId);
+  if (targetSection) {
+    targetSection.style.display = 'block';
+    targetSection.scrollIntoView({ behavior: 'smooth' });
+    
+    // Initialize specific sections
+    if (sectionId === 'appointments') {
+      initCalendar();
+    }
+  }
+}
+
+function renderUserList() {
+  const adminUserList = document.getElementById('admin-user-list');
+  adminUserList.innerHTML = ''; // Clear existing list
+  mockUsers.forEach(user => {
+    const li = document.createElement('li');
+    li.textContent = `${user.username} (${user.role})`;
+    adminUserList.appendChild(li);
+  });
+}
+
+// Hospital filtering functions
+function filterByDistance(distance) {
+  const results = document.querySelectorAll('#hospitalResults .result');
+  results.forEach(result => {
+    const resultDistance = parseFloat(result.dataset.distance);
+    let show = true;
+    
+    switch(distance) {
+      case 'Within 5 km':
+        show = resultDistance <= 5;
+        break;
+      case 'Within 10 km':
+        show = resultDistance <= 10;
+        break;
+      case 'Within 20 km':
+        show = resultDistance <= 20;
+        break;
+      default:
+        show = true;
+    }
+    
+    result.style.display = show ? 'block' : 'none';
+  });
+}
+
+function filterByHours(hours) {
+  const results = document.querySelectorAll('#hospitalResults .result');
+  results.forEach(result => {
+    const resultHours = result.dataset.hours;
+    let show = true;
+    
+    switch(hours) {
+      case 'Open 24/7':
+        show = resultHours === '24/7';
+        break;
+      case 'Open Now':
+        show = resultHours === '24/7' || resultHours === 'now';
+        break;
+      default:
+        show = true;
+    }
+    
+    result.style.display = show ? 'block' : 'none';
+  });
+}
+
+function filterBySpecialization(specialization) {
+  const results = document.querySelectorAll('#hospitalResults .result');
+  results.forEach(result => {
+    const resultType = result.dataset.type;
+    let show = true;
+    
+    switch(specialization) {
+      case 'Emergency':
+        show = resultType === 'emergency';
+        break;
+      case 'General':
+        show = resultType === 'general';
+        break;
+      case 'Private':
+        show = resultType === 'private';
+        break;
+      default:
+        show = true;
+    }
+    
+    result.style.display = show ? 'block' : 'none';
+  });
+}
+
+// Enhanced emergency advice with dynamic responses
+function getDynamicEmergencyAdvice(symptoms, painLevel, location) {
+  const advice = [];
+  const currentTime = new Date().getHours();
+  const isNightTime = currentTime < 6 || currentTime > 22;
+  
+  // Location-specific advice
+  if (location === 'Chest') {
+    if (painLevel >= 8) {
+      advice.push('🚨 CRITICAL: Severe chest pain requires immediate emergency care');
+      advice.push('📞 Call emergency services (119) immediately');
+      advice.push('🚑 Go to Maputo Central Hospital - closest emergency facility (2.1 km)');
+    } else if (painLevel >= 5) {
+      advice.push('⚠️ Moderate chest pain - seek medical attention within 2 hours');
+      advice.push('🏥 Visit Maputo Private Hospital for faster service (3.2 km)');
+    } else {
+      advice.push('💡 Mild chest discomfort - monitor symptoms closely');
+      advice.push('🩺 Consider visiting a general practitioner if symptoms persist');
+    }
+  }
+  
+  // Time-specific advice
+  if (isNightTime) {
+    advice.push('🌙 Night time: Emergency services are available 24/7');
+    advice.push('📱 Keep emergency contacts readily available');
+  } else {
+    advice.push('☀️ Day time: All hospitals are fully staffed and operational');
+    advice.push('🚗 Consider traffic conditions when choosing hospital');
+  }
+  
+  // Pain level specific advice
+  if (painLevel >= 9) {
+    advice.push('🚨 SEVERE PAIN: Do not wait - seek immediate medical attention');
+    advice.push('💊 Avoid taking additional pain medication without medical supervision');
+  } else if (painLevel >= 6) {
+    advice.push('⚠️ MODERATE PAIN: Medical evaluation recommended within 4 hours');
+    advice.push('📋 Prepare your medical history and current medications');
+  } else {
+    advice.push('💚 MILD PAIN: Home care may be appropriate');
+    advice.push('📞 Call your doctor for guidance if symptoms worsen');
+  }
+  
+  // Symptom-specific advice
+  if (symptoms.includes('Shortness of breath')) {
+    advice.push('🫁 BREATHING DIFFICULTY: This is a medical emergency');
+    advice.push('🚑 Call 119 immediately and go to nearest emergency room');
+  }
+  
+  if (symptoms.includes('Fever') && painLevel >= 7) {
+    advice.push('🌡️ HIGH FEVER WITH SEVERE PAIN: Possible infection');
+    advice.push('🏥 Visit emergency department for immediate evaluation');
+  }
+  
+  return advice;
+}
+
+// Summary management functions
+function updateSummaryContent(symptoms, conditions, urgency, actions) {
+  document.getElementById('summary-symptoms').textContent = symptoms;
+  document.getElementById('summary-conditions').textContent = conditions;
+  document.getElementById('summary-urgency').textContent = urgency;
+  document.getElementById('summary-actions').textContent = actions;
+  
+  // Update recommended hospital based on urgency
+  const urgencyText = urgency.toLowerCase();
+  let recommendedHospital = 'Maputo Central Hospital (2.1 km)';
+  if (urgencyText.includes('urgent') || urgencyText.includes('emergency')) {
+    recommendedHospital = 'Maputo Central Hospital (2.1 km) - Emergency Services';
+  } else if (urgencyText.includes('moderate')) {
+    recommendedHospital = 'Maputo Private Hospital (3.2 km) - Faster Service';
+  } else {
+    recommendedHospital = 'Hospital Geral de Mavalane (4.8 km) - General Care';
+  }
+  
+  document.getElementById('summary-hospital').textContent = recommendedHospital;
+}
+
+function downloadHealthReport() {
+  const doc = new jsPDF();
+  const answers = window.medicareState.answers;
+  const currentDate = new Date().toLocaleDateString();
+  
+  // Header
+  doc.setFontSize(20);
+  doc.text('MediCare AI Health Report', 20, 30);
+  doc.setFontSize(12);
+  doc.text(`Generated on: ${currentDate}`, 20, 45);
+  doc.text(`Location: Maputo, Mozambique`, 20, 55);
+  
+  // Symptoms
+  doc.setFontSize(14);
+  doc.text('Symptoms:', 20, 75);
+  doc.setFontSize(10);
+  const symptoms = [answers['0'] || [], answers['1'] === 'Yes' ? ['fever'] : [], answers['2'] === 'Yes' ? ['cough'] : [], answers['4'] === 'Yes' ? ['nausea/vomiting'] : [], answers['6'] || []].flat().filter(Boolean).join(', ') || 'N/A';
+  doc.text(symptoms, 20, 85);
+  
+  // Conditions
+  doc.setFontSize(14);
+  doc.text('Possible Conditions:', 20, 105);
+  doc.setFontSize(10);
+  const conditions = document.getElementById('likelyConditionsList').textContent || 'N/A';
+  doc.text(conditions, 20, 115);
+  
+  // Urgency
+  doc.setFontSize(14);
+  doc.text('Urgency Level:', 20, 135);
+  doc.setFontSize(10);
+  const urgency = document.getElementById('urgencyList').textContent || 'N/A';
+  doc.text(urgency, 20, 145);
+  
+  // Actions
+  doc.setFontSize(14);
+  doc.text('Recommended Actions:', 20, 165);
+  doc.setFontSize(10);
+  const actions = document.getElementById('whatToDoList').textContent || 'N/A';
+  doc.text(actions, 20, 175);
+  
+  // Emergency contacts
+  doc.setFontSize(14);
+  doc.text('Emergency Contacts:', 20, 195);
+  doc.setFontSize(10);
+  doc.text('Emergency Services: 119', 20, 205);
+  doc.text('Maputo Central Hospital: +258 21 411 100', 20, 215);
+  doc.text('Maputo Private Hospital: +258 21 483 905', 20, 225);
+  
+  doc.save(`MediCare_Health_Report_${currentDate.replace(/\//g, '-')}.pdf`);
+}
+
+function shareHealthSummary() {
+  const answers = window.medicareState.answers;
+  const symptoms = [answers['0'] || [], answers['1'] === 'Yes' ? ['fever'] : [], answers['2'] === 'Yes' ? ['cough'] : [], answers['4'] === 'Yes' ? ['nausea/vomiting'] : [], answers['6'] || []].flat().filter(Boolean).join(', ') || 'N/A';
+  const conditions = document.getElementById('likelyConditionsList').textContent || 'N/A';
+  const urgency = document.getElementById('urgencyList').textContent || 'N/A';
+  
+  const summaryText = `Health Summary from MediCare AI:
+Symptoms: ${symptoms}
+Conditions: ${conditions}
+Urgency: ${urgency}
+Generated: ${new Date().toLocaleDateString()}`;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'MediCare AI Health Summary',
+      text: summaryText
+    });
+  } else {
+    // Fallback: copy to clipboard
+    navigator.clipboard.writeText(summaryText).then(() => {
+      alert('Health summary copied to clipboard!');
+    });
+  }
+}
+
+function translateSummary() {
+  const currentLang = currentLanguage;
+  const targetLang = currentLang === 'en' ? 'pt' : 'en'; // Toggle between English and Portuguese
+  
+  // Get all summary content
+  const summaryElements = document.querySelectorAll('#summary [data-en], #summary [data-pt], #summary [data-es], #summary [data-fr]');
+  
+  summaryElements.forEach(element => {
+    const translatedText = element.getAttribute(`data-${targetLang}`);
+    if (translatedText) {
+      element.textContent = translatedText;
+    }
+  });
+  
+  // Update the language button to reflect the change
+  changeLanguage(targetLang);
+  
+  alert(`Summary translated to ${translations[targetLang].name}!`);
+}
+
+// Calendar functionality
+let currentCalendarDate = new Date();
+let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+
+function initCalendar() {
+  generateCalendar();
+  loadAppointments();
+}
+
+function generateCalendar() {
+  const year = currentCalendarDate.getFullYear();
+  const month = currentCalendarDate.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const startDate = new Date(firstDay);
+  startDate.setDate(startDate.getDate() - firstDay.getDay());
+  
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  
+  document.getElementById('calendarTitle').textContent = `${monthNames[month]} ${year}`;
+  
+  const calendarDays = document.getElementById('calendarDays');
+  calendarDays.innerHTML = '';
+  
+  // Generate 42 days (6 weeks)
+  for (let i = 0; i < 42; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+    
+    const dayElement = document.createElement('div');
+    dayElement.className = 'calendar-day';
+    dayElement.textContent = date.getDate();
+    
+    // Check if it's today
+    const today = new Date();
+    if (date.toDateString() === today.toDateString()) {
+      dayElement.classList.add('today');
+    }
+    
+    // Check if it's current month
+    if (date.getMonth() !== month) {
+      dayElement.classList.add('other-month');
+    }
+    
+    // Check if it has appointments
+    const hasAppointment = appointments.some(apt => {
+      const aptDate = new Date(apt.date);
+      return aptDate.toDateString() === date.toDateString();
+    });
+    
+    if (hasAppointment) {
+      dayElement.classList.add('has-appointment');
+    }
+    
+    // Add click event
+    dayElement.addEventListener('click', () => {
+      selectDate(date);
+    });
+    
+    calendarDays.appendChild(dayElement);
+  }
+}
+
+function changeMonth(direction) {
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + direction);
+  generateCalendar();
+}
+
+function selectDate(date) {
+  const appointmentForm = document.getElementById('appointmentForm');
+  const appointmentDateInput = document.getElementById('appointmentDate');
+  
+  // Format date for input
+  const formattedDate = date.toISOString().split('T')[0];
+  appointmentDateInput.value = formattedDate;
+  
+  // Show appointment form
+  appointmentForm.style.display = 'block';
+  appointmentForm.scrollIntoView({ behavior: 'smooth' });
+}
+
+function saveAppointment() {
+  const hospital = document.getElementById('appointmentHospital').value;
+  const date = document.getElementById('appointmentDate').value;
+  const time = document.getElementById('appointmentTime').value;
+  const department = document.getElementById('appointmentDepartment').value;
+  const notes = document.getElementById('appointmentNotes').value;
+  
+  if (!hospital || !date || !time || !department) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  
+  const appointment = {
+    id: Date.now(),
+    hospital,
+    date,
+    time,
+    department,
+    notes,
+    createdAt: new Date().toISOString()
+  };
+  
+  appointments.push(appointment);
+  localStorage.setItem('appointments', JSON.stringify(appointments));
+  
+  // Refresh calendar and appointments list
+  generateCalendar();
+  loadAppointments();
+  
+  // Hide form
+  document.getElementById('appointmentForm').style.display = 'none';
+  
+  // Clear form
+  document.getElementById('appointmentForm').reset();
+  
+  alert('Appointment saved successfully!');
+}
+
+function cancelAppointment() {
+  document.getElementById('appointmentForm').style.display = 'none';
+  document.getElementById('appointmentForm').reset();
+}
+
+function loadAppointments() {
+  const container = document.getElementById('appointmentsContainer');
+  container.innerHTML = '';
+  
+  if (appointments.length === 0) {
+    container.innerHTML = '<p class="muted" data-en="No appointments scheduled" data-pt="Nenhuma consulta agendada" data-es="No hay citas programadas" data-fr="Aucun rendez-vous programmé">No appointments scheduled</p>';
+    return;
+  }
+  
+  // Sort appointments by date
+  const sortedAppointments = appointments.sort((a, b) => new Date(a.date) - new Date(b.date));
+  
+  sortedAppointments.forEach(appointment => {
+    const appointmentElement = document.createElement('div');
+    appointmentElement.className = 'appointment-item';
+    
+    const appointmentDate = new Date(appointment.date);
+    const isUrgent = appointment.department === 'Emergency' || 
+                    (new Date(appointment.date) - new Date()) < 24 * 60 * 60 * 1000; // Within 24 hours
+    
+    if (isUrgent) {
+      appointmentElement.classList.add('urgent');
+    }
+    
+    appointmentElement.innerHTML = `
+      <div class="appointment-info">
+        <h4>${appointment.hospital}</h4>
+        <p><strong data-en="Date:" data-pt="Data:" data-es="Fecha:" data-fr="Date:">Date:</strong> ${appointmentDate.toLocaleDateString()}</p>
+        <p><strong data-en="Time:" data-pt="Hora:" data-es="Hora:" data-fr="Heure:">Time:</strong> ${appointment.time}</p>
+        <p><strong data-en="Department:" data-pt="Departamento:" data-es="Departamento:" data-fr="Département:">Department:</strong> ${appointment.department}</p>
+        ${appointment.notes ? `<p><strong data-en="Notes:" data-pt="Notas:" data-es="Notas:" data-fr="Notes:">Notes:</strong> ${appointment.notes}</p>` : ''}
+      </div>
+      <div class="appointment-actions">
+        <button class="btn small ghost" onclick="editAppointment(${appointment.id})" data-en="✏️ Edit" data-pt="✏️ Editar" data-es="✏️ Editar" data-fr="✏️ Modifier">✏️ Edit</button>
+        <button class="btn small danger" onclick="deleteAppointment(${appointment.id})" data-en="🗑️ Delete" data-pt="🗑️ Excluir" data-es="🗑️ Eliminar" data-fr="🗑️ Supprimer">🗑️ Delete</button>
+      </div>
+    `;
+    
+    container.appendChild(appointmentElement);
+  });
+}
+
+function editAppointment(id) {
+  const appointment = appointments.find(apt => apt.id === id);
+  if (!appointment) return;
+  
+  // Fill form with appointment data
+  document.getElementById('appointmentHospital').value = appointment.hospital;
+  document.getElementById('appointmentDate').value = appointment.date;
+  document.getElementById('appointmentTime').value = appointment.time;
+  document.getElementById('appointmentDepartment').value = appointment.department;
+  document.getElementById('appointmentNotes').value = appointment.notes || '';
+  
+  // Show form
+  document.getElementById('appointmentForm').style.display = 'block';
+  document.getElementById('appointmentForm').scrollIntoView({ behavior: 'smooth' });
+  
+  // Update save button to edit mode
+  const saveBtn = document.querySelector('#appointmentForm .btn.primary');
+  saveBtn.textContent = '💾 Update Appointment';
+  saveBtn.onclick = () => updateAppointment(id);
+}
+
+function updateAppointment(id) {
+  const hospital = document.getElementById('appointmentHospital').value;
+  const date = document.getElementById('appointmentDate').value;
+  const time = document.getElementById('appointmentTime').value;
+  const department = document.getElementById('appointmentDepartment').value;
+  const notes = document.getElementById('appointmentNotes').value;
+  
+  if (!hospital || !date || !time || !department) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  
+  const appointmentIndex = appointments.findIndex(apt => apt.id === id);
+  if (appointmentIndex !== -1) {
+    appointments[appointmentIndex] = {
+      ...appointments[appointmentIndex],
+      hospital,
+      date,
+      time,
+      department,
+      notes
+    };
+    
+    localStorage.setItem('appointments', JSON.stringify(appointments));
+    generateCalendar();
+    loadAppointments();
+    document.getElementById('appointmentForm').style.display = 'none';
+    document.getElementById('appointmentForm').reset();
+    
+    // Reset save button
+    const saveBtn = document.querySelector('#appointmentForm .btn.primary');
+    saveBtn.textContent = '💾 Save Appointment';
+    saveBtn.onclick = saveAppointment;
+    
+    alert('Appointment updated successfully!');
+  }
+}
+
+function deleteAppointment(id) {
+  if (confirm('Are you sure you want to delete this appointment?')) {
+    appointments = appointments.filter(apt => apt.id !== id);
+    localStorage.setItem('appointments', JSON.stringify(appointments));
+    generateCalendar();
+    loadAppointments();
+    alert('Appointment deleted successfully!');
+  }
+}
+
+// Voice Assistant functionality
+let isListening = false;
+let recognition = null;
+
+function initVoiceAssistant() {
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = currentLanguage === 'en' ? 'en-US' : 
+                      currentLanguage === 'pt' ? 'pt-PT' : 
+                      currentLanguage === 'es' ? 'es-ES' : 'fr-FR';
+    
+    recognition.onstart = function() {
+      isListening = true;
+      updateVoiceButton();
+    };
+    
+    recognition.onresult = function(event) {
+      const transcript = event.results[0][0].transcript.toLowerCase();
+      processVoiceCommand(transcript);
+    };
+    
+    recognition.onend = function() {
+      isListening = false;
+      updateVoiceButton();
+    };
+    
+    recognition.onerror = function(event) {
+      console.error('Speech recognition error:', event.error);
+      isListening = false;
+      updateVoiceButton();
+    };
+  } else {
+    console.log('Speech recognition not supported');
+  }
+}
+
+function toggleVoiceAssistant() {
+  if (!recognition) {
+    alert('Voice recognition not supported in your browser. Please use Chrome or Edge.');
+    return;
+  }
+  
+  if (isListening) {
+    recognition.stop();
+  } else {
+    recognition.start();
+  }
+}
+
+function updateVoiceButton() {
+  const voiceBtn = document.getElementById('voiceBtn');
+  const voiceIcon = document.getElementById('voiceIcon');
+  const voiceText = document.getElementById('voiceText');
+  
+  if (isListening) {
+    voiceBtn.style.background = 'rgba(255, 59, 48, 0.3)';
+    voiceBtn.style.borderColor = 'rgba(255, 59, 48, 0.5)';
+    voiceIcon.textContent = '🔴';
+    voiceText.textContent = currentLanguage === 'en' ? 'Listening...' : 
+                           currentLanguage === 'pt' ? 'Ouvindo...' : 
+                           currentLanguage === 'es' ? 'Escuchando...' : 'Écoute...';
+  } else {
+    voiceBtn.style.background = 'rgba(255,255,255,0.2)';
+    voiceBtn.style.borderColor = 'rgba(255,255,255,0.3)';
+    voiceIcon.textContent = '🎤';
+    voiceText.textContent = currentLanguage === 'en' ? 'Voice' : 
+                           currentLanguage === 'pt' ? 'Voz' : 
+                           currentLanguage === 'es' ? 'Voz' : 'Voix';
+  }
+}
+
+function processVoiceCommand(transcript) {
+  console.log('Voice command:', transcript);
+  
+  // Navigation commands
+  if (transcript.includes('home') || transcript.includes('início') || transcript.includes('inicio') || transcript.includes('accueil')) {
+    showSection('home');
+  } else if (transcript.includes('symptoms') || transcript.includes('sintomas') || transcript.includes('síntomas') || transcript.includes('symptômes')) {
+    showSection('questionnaire');
+  } else if (transcript.includes('hospitals') || transcript.includes('hospitais') || transcript.includes('hospitales') || transcript.includes('hôpitaux')) {
+    showSection('finder');
+  } else if (transcript.includes('appointments') || transcript.includes('consultas') || transcript.includes('citas') || transcript.includes('rendez-vous')) {
+    showSection('appointments');
+  } else if (transcript.includes('emergency') || transcript.includes('emergência') || transcript.includes('emergencia') || transcript.includes('urgence')) {
+    showSection('emergency');
+  } else if (transcript.includes('chat') || transcript.includes('conversa') || transcript.includes('conversación') || transcript.includes('conversation')) {
+    showSection('chat');
+  } else if (transcript.includes('translate') || transcript.includes('traduzir') || transcript.includes('traducir') || transcript.includes('traduire')) {
+    showSection('translate');
+  } else if (transcript.includes('challenges') || transcript.includes('desafios') || transcript.includes('desafíos') || transcript.includes('défis')) {
+    showSection('challenges');
+  }
+  // Health commands
+  else if (transcript.includes('headache') || transcript.includes('dor de cabeça') || transcript.includes('dolor de cabeza') || transcript.includes('mal de tête')) {
+    showSection('questionnaire');
+    setTimeout(() => {
+      const headButton = document.querySelector('.option-button:contains("🧠 Head")');
+      if (headButton) headButton.click();
+    }, 500);
+  } else if (transcript.includes('fever') || transcript.includes('febre') || transcript.includes('fiebre') || transcript.includes('fièvre')) {
+    showSection('questionnaire');
+    setTimeout(() => {
+      const feverButton = document.querySelector('.option-button:contains("✅ Yes")');
+      if (feverButton) feverButton.click();
+    }, 500);
+  } else if (transcript.includes('help') || transcript.includes('ajuda') || transcript.includes('ayuda') || transcript.includes('aide')) {
+    showSection('chat');
+  } else {
+    // Default to chat for general queries
+    showSection('chat');
+    setTimeout(() => {
+      const chatInput = document.getElementById('chatInput');
+      if (chatInput) {
+        chatInput.value = transcript;
+        sendToBot();
+      }
+    }, 500);
+  }
+  
+  // Provide feedback
+  const feedback = currentLanguage === 'en' ? 'Command processed: ' + transcript :
+                  currentLanguage === 'pt' ? 'Comando processado: ' + transcript :
+                  currentLanguage === 'es' ? 'Comando procesado: ' + transcript :
+                  'Commande traitée: ' + transcript;
+  
+  // Show a brief notification
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2c7be5;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 10000;
+    max-width: 300px;
+  `;
+  notification.textContent = feedback;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    document.body.removeChild(notification);
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
